@@ -34,6 +34,12 @@ export const router = createRouter({
           ],
         },
         {
+          path: 'contact',
+          name: 'contact',
+          component: () => import('../pages/ContactPage.vue'),
+          meta: { titleKey: 'contact.title' },
+        },
+        {
           path: 'design-system',
           name: 'design-system',
           component: () => import('../pages/DesignSystemPage.vue'),

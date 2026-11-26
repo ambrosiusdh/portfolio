@@ -25,6 +25,10 @@ Add user-facing text to both catalogs in `src/i18n/messages` and read it with Vu
 
 The showcase is available at `/projects` and `/ja/projects`. Add a project slug, technologies, and repository links to `src/data/projects.ts`, then add the corresponding title, summary, and case study to both message catalogs. The router builds both detail URLs from the project slug.
 
+## Contact and résumé
+
+Both contact pages (`/contact` and `/ja/contact`) link to the public profiles in `src/data/contact.ts` and serve the same English PDF. Replace `src/assets/ambrosius-david-haryono-resume.pdf` to update the downloadable résumé.
+
 ## Verification
 
 ```sh

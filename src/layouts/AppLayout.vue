@@ -72,6 +72,9 @@ watch(
           >
             {{ t('projects.title') }}
           </RouterLink>
+          <RouterLink class="nav-link" :to="{ name: 'contact' }">
+            {{ t('contact.title') }}
+          </RouterLink>
           <RouterLink class="nav-link" :to="{ name: 'design-system' }">
             {{ t('designSystem.title') }}
           </RouterLink>
@@ -140,6 +143,14 @@ header {
   justify-content: flex-end;
   gap: 0 var(--space-4);
   margin-inline-start: auto;
+}
+
+@media (max-width: 24rem) {
+  .site-nav-links {
+    flex-basis: 100%;
+    justify-content: space-between;
+    column-gap: var(--space-2);
+  }
 }
 
 .site-nav a,
