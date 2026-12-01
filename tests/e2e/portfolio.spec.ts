@@ -9,7 +9,9 @@ test('loads the production home page at a mobile viewport', async ({
 }) => {
   await page.goto('/')
 
-  await expect(page).toHaveTitle('Portfolio')
+  await expect(page).toHaveTitle(
+    'Ambrosius David Haryono | Software Development Engineer',
+  )
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   const heading = page
     .getByRole('main')
@@ -173,7 +175,9 @@ test('previews the design system and operates button states by keyboard', async 
   await expect(status).toHaveText('No example selected.')
 
   await page.getByRole('link', { name: 'Portfolio', exact: true }).click()
-  await expect(page).toHaveTitle('Portfolio')
+  await expect(page).toHaveTitle(
+    'Ambrosius David Haryono | Software Development Engineer',
+  )
 })
 
 test('switches languages without losing the page, query, or section', async ({
@@ -196,7 +200,9 @@ test('switches languages without losing the page, query, or section', async ({
   await expect(page).toHaveTitle('デザインシステム | ポートフォリオ')
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja')
   const main = page.getByRole('main')
-  await expect(main).toBeFocused()
+  await expect(
+    main.getByRole('heading', { name: 'コンポーネント' }),
+  ).toBeFocused()
   await expect(
     main.getByRole('heading', { name: 'コンポーネント' }),
   ).toBeInViewport()
@@ -237,7 +243,9 @@ test('uses Japanese for a direct visit and recovery from an unknown route', asyn
 
   await page.getByRole('link', { name: 'ポートフォリオに戻る' }).click()
   await expect(page).toHaveURL('/ja')
-  await expect(page).toHaveTitle('ポートフォリオ')
+  await expect(page).toHaveTitle(
+    'Ambrosius David Haryono | ソフトウェア開発エンジニア',
+  )
   const primary = page.getByRole('navigation', { name: 'メインナビゲーション' })
   await expect(
     primary.getByRole('link', { name: 'ポートフォリオ' }),

@@ -43,7 +43,11 @@ watch(
   () => (route.matched.length ? route.path : undefined),
   (_path, previousPath) => {
     if (previousPath !== undefined) {
-      mainContent.value?.focus({ preventScroll: true })
+      const anchor = document.getElementById(route.hash.slice(1))
+      const target = anchor?.hasAttribute('tabindex')
+        ? anchor
+        : mainContent.value
+      target?.focus({ preventScroll: true })
     }
   },
   { flush: 'post' },
@@ -65,10 +69,14 @@ watch(
         <div class="site-nav-links">
           <RouterLink
             class="nav-link"
-            :class="{
-              'nav-link--section-active': route.meta.section === 'projects',
-            }"
             :to="{ name: 'projects' }"
+            :aria-current="
+              route.name === 'projects'
+                ? 'page'
+                : route.meta.section === 'projects'
+                  ? 'location'
+                  : undefined
+            "
           >
             {{ t('projects.title') }}
           </RouterLink>
@@ -165,9 +173,8 @@ header {
   text-decoration: none;
 }
 
-.site-nav a[aria-current='page'],
+.site-nav a[aria-current],
 .site-nav a:hover,
-.site-nav .nav-link--section-active,
 .site-nav .language-link {
   color: var(--color-accent);
   text-decoration: underline;

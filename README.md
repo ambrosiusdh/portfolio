@@ -47,4 +47,6 @@ On Linux, add `--with-deps` when installing Chromium if system libraries are mis
 
 ## Deployment
 
-Import this repository into Vercel with the Vite preset and Node.js 22.x. Vercel builds the static site into `dist`. The rewrite in `vercel.json` lets Vue Router handle direct visits to client-side routes.
+Import this repository into Vercel with the Vite preset and Node.js 22.x. The build writes a localized HTML entry for each public route and a `404.html` fallback to `dist`. Vercel serves the HTML entries at their clean URLs.
+
+Set `VITE_SITE_URL` to the production site's full URL to generate canonical links, language alternates, and the sitemap. On Vercel, the build uses `VERCEL_PROJECT_PRODUCTION_URL` when `VITE_SITE_URL` is unset. Keep public routes listed in `src/seo.ts` so their HTML entries are emitted during the build.

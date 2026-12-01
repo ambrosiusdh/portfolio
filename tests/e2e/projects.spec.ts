@@ -23,6 +23,7 @@ test('opens both case studies from the portfolio and shows their public source l
   await main.getByRole('link', { name: 'Bloom App' }).click()
   await expect(page).toHaveURL('/projects/bloom-app')
   await expect(page).toHaveTitle('Bloom App | Portfolio')
+  await expect(projects).toHaveAttribute('aria-current', 'location')
   await expect(
     main.getByRole('heading', { level: 1, name: 'Bloom App' }),
   ).toBeVisible()

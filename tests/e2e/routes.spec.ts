@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const publicPages = [
@@ -22,6 +23,29 @@ for (const [locale, prefix] of [
   ['en', ''],
   ['ja', '/ja'],
 ] as const) {
+  test(`${locale} public pages pass automated accessibility checks`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewports[0])
+
+    for (const route of publicPages) {
+      const path = `${prefix}${route.path}` || '/'
+      await test.step(path, async () => {
+        await page.goto(path)
+        await expect(
+          page.getByRole('heading', { level: 1, name: route[locale] }),
+        ).toBeVisible()
+        const { violations } = await new AxeBuilder({ page }).analyze()
+        expect(
+          violations.map(({ id, nodes }) => ({
+            id,
+            targets: nodes.map(({ target }) => target),
+          })),
+        ).toEqual([])
+      })
+    }
+  })
+
   for (const viewport of viewports) {
     test(`${locale} pages render on direct visits at ${viewport.width}px`, async ({
       page,
