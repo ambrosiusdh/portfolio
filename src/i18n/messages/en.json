@@ -9,6 +9,7 @@
     "role": "Software Development Engineer",
     "description": "I build backend services with Java and Spring Boot. My work in banking and e-commerce has covered customer onboarding, authentication, event-driven messaging, and warehouse systems.",
     "projectsLink": "Explore projects",
+    "contactLink": "Get in touch",
     "locationLabel": "Based in",
     "location": "Jakarta, Indonesia",
     "relocationLabel": "Relocation",
@@ -90,6 +91,18 @@
         "outcome": "Visitors can open a page directly or switch languages while keeping their place. GitHub Actions runs formatting, linting, type checking, unit tests, the production build, and browser tests for pull requests into main."
       }
     }
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "I’m open to software engineering opportunities in Japan.",
+    "profilesTitle": "Professional profiles",
+    "profiles": {
+      "linkedin": "Message me on LinkedIn",
+      "github": "View my GitHub profile"
+    },
+    "resumeTitle": "Résumé",
+    "resumeDescription": "An English PDF covering my work experience, technical skills, and selected project work.",
+    "resumeDownload": "Download résumé (PDF)"
   },
   "notFound": {
     "title": "Page not found",

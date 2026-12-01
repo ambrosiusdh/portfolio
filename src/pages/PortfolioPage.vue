@@ -29,9 +29,14 @@ function formatMonth(month: string) {
         <p class="profile-role">{{ t('home.role') }}</p>
         <h1 id="profile-name" lang="id">{{ profileName }}</h1>
         <p class="profile-description">{{ t('home.description') }}</p>
-        <RouterLink class="project-link" :to="{ name: 'projects' }">
-          {{ t('home.projectsLink') }}
-        </RouterLink>
+        <div class="home-links">
+          <RouterLink :to="{ name: 'projects' }">{{
+            t('home.projectsLink')
+          }}</RouterLink>
+          <RouterLink :to="{ name: 'contact' }">{{
+            t('home.contactLink')
+          }}</RouterLink>
+        </div>
       </div>
 
       <BaseCard class="profile-details">
@@ -149,11 +154,17 @@ h1 {
   font-size: var(--text-lead);
 }
 
-.project-link {
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin-block-start: var(--space-3);
+}
+
+.home-links a {
   display: inline-flex;
   min-block-size: var(--size-control);
   align-items: center;
-  margin-block-start: var(--space-3);
   font-weight: 600;
 }
 

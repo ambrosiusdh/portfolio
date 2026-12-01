@@ -9,6 +9,7 @@
     "role": "ソフトウェア開発エンジニア",
     "description": "JavaとSpring Bootを使ったバックエンド開発に取り組んでいます。銀行とECの分野で、顧客の申込手続き、認証、イベント駆動型のメッセージング、倉庫管理システムの開発に携わってきました。",
     "projectsLink": "制作実績を見る",
+    "contactLink": "お問い合わせ",
     "locationLabel": "拠点",
     "location": "インドネシア・ジャカルタ",
     "relocationLabel": "勤務地の希望",
@@ -90,6 +91,18 @@
         "outcome": "閲覧者は各ページを直接開けるほか、同じセクションを表示したまま言語を切り替えられます。mainへのプルリクエストでは、GitHub Actionsが整形、Lint、型チェック、単体テスト、本番ビルド、ブラウザテストを実行します。"
       }
     }
+  },
+  "contact": {
+    "title": "お問い合わせ",
+    "description": "日本でソフトウェアエンジニアとして働く機会を探しています。",
+    "profilesTitle": "プロフィール",
+    "profiles": {
+      "linkedin": "LinkedInで連絡する",
+      "github": "GitHubプロフィールを見る"
+    },
+    "resumeTitle": "英文履歴書",
+    "resumeDescription": "職務経歴、技術スキル、主な制作実績をまとめた英文PDFです。",
+    "resumeDownload": "英文履歴書をダウンロード（PDF）"
   },
   "notFound": {
     "title": "ページが見つかりません",
