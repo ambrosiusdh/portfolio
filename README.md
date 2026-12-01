@@ -41,7 +41,9 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts Vite Preview and tests the compiled app from `dist`. On Linux, add `--with-deps` when installing Chromium if system libraries are missing.
+Vitest checks shared components, translations for portfolio data, and project route resolution. Playwright starts Vite Preview to test the compiled app from `dist`. The browser suite checks user flows and direct visits to every public page in English and Japanese at 320 and 1440 pixels. Playwright writes run results to `test-results/e2e`.
+
+On Linux, add `--with-deps` when installing Chromium if system libraries are missing.
 
 ## Deployment
 

@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test'
+
+const publicPages = [
+  { path: '', en: 'Ambrosius David Haryono', ja: 'Ambrosius David Haryono' },
+  { path: '/projects', en: 'Projects', ja: '制作実績' },
+  { path: '/projects/bloom-app', en: 'Bloom App', ja: 'Bloom App' },
+  {
+    path: '/projects/portfolio',
+    en: 'Bilingual Portfolio',
+    ja: '日英対応ポートフォリオ',
+  },
+  { path: '/contact', en: 'Contact', ja: 'お問い合わせ' },
+  { path: '/design-system', en: 'Design system', ja: 'デザインシステム' },
+] as const
+
+const viewports = [
+  { width: 320, height: 812 },
+  { width: 1440, height: 900 },
+]
+
+for (const [locale, prefix] of [
+  ['en', ''],
+  ['ja', '/ja'],
+] as const) {
+  for (const viewport of viewports) {
+    test(`${locale} pages render on direct visits at ${viewport.width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      const errors: string[] = []
+      page.on('pageerror', (error) => errors.push(error.message))
+
+      for (const route of publicPages) {
+        const path = `${prefix}${route.path}` || '/'
+        await test.step(path, async () => {
+          const response = await page.goto(path)
+          expect(response?.status()).toBe(200)
+          await expect(page.locator('html')).toHaveAttribute('lang', locale)
+          const main = page.getByRole('main')
+          await expect(main).toHaveCount(1)
+          const heading = main.getByRole('heading', { level: 1 })
+          await expect(heading).toBeVisible()
+          await expect(heading).toHaveText(route[locale])
+          await expect(page.locator('html')).toHaveJSProperty(
+            'scrollWidth',
+            viewport.width,
+          )
+          expect(errors).toEqual([])
+        })
+      }
+    })
+  }
+}
