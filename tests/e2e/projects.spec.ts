@@ -39,9 +39,9 @@ test('opens both case studies from the portfolio and shows their public source l
 
   await main.getByRole('link', { name: 'All projects' }).click()
   await expect(page).toHaveURL('/projects')
-  await main.getByRole('link', { name: 'Bilingual Portfolio' }).click()
+  await main.getByRole('link', { name: 'Multilingual Portfolio' }).click()
   await expect(page).toHaveURL('/projects/portfolio')
-  await expect(page).toHaveTitle('Bilingual Portfolio | Portfolio')
+  await expect(page).toHaveTitle('Multilingual Portfolio | Portfolio')
   await expect(
     main.getByRole('region', { name: 'My contribution' }),
   ).toContainText('Vue and TypeScript')
@@ -54,7 +54,7 @@ test('retains the project and section on a localized deep link', async ({
   page,
 }) => {
   await page.goto('/ja/projects/portfolio?ref=showcase#decisions')
-  await expect(page).toHaveTitle('日英対応ポートフォリオ | ポートフォリオ')
+  await expect(page).toHaveTitle('多言語対応ポートフォリオ | ポートフォリオ')
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja')
   const main = page.getByRole('main')
   await expect(
@@ -67,7 +67,7 @@ test('retains the project and section on a localized deep link', async ({
 
   await page.getByRole('link', { name: 'English' }).click()
   await expect(page).toHaveURL('/projects/portfolio?ref=showcase#decisions')
-  await expect(page).toHaveTitle('Bilingual Portfolio | Portfolio')
+  await expect(page).toHaveTitle('Multilingual Portfolio | Portfolio')
   await expect(
     main.getByRole('heading', { level: 2, name: 'Technical decisions' }),
   ).toBeInViewport()

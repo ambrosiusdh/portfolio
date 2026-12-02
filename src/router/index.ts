@@ -4,15 +4,18 @@ import {
   type RouteLocationNormalized,
 } from 'vue-router'
 import { projectRouteName, projects } from '../data/projects'
-import { i18n } from '../i18n'
+import { i18n, loadLocale } from '../i18n'
+import { localeFromRouteParam, localePrefix, locales } from '../i18n/locales'
 import PortfolioPage from '../pages/PortfolioPage.vue'
 import { pageMetadata } from '../seo'
+
+const localizedPrefixes = locales.map(localePrefix).filter(Boolean).join('|')
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/:locale(ja)?',
+      path: `/:locale(${localizedPrefixes})?`,
       children: [
         { path: '', name: 'home', component: PortfolioPage },
         {
@@ -74,9 +77,7 @@ function updateDocument({
   params,
 }: Pick<RouteLocationNormalized, 'name' | 'params'>) {
   const { locale, t } = i18n.global
-  const prefix = params.locale
-  locale.value =
-    typeof prefix === 'string' && prefix.toLowerCase() === 'ja' ? 'ja' : 'en'
+  locale.value = localeFromRouteParam(params.locale)
 
   document.documentElement.lang = locale.value
   const { title, tags } = pageMetadata(
@@ -99,10 +100,14 @@ function updateDocument({
   }
 }
 
-const initialLocation = router.resolve(router.options.history.location)
-updateDocument({
-  name: initialLocation.name ?? undefined,
-  params: initialLocation.params,
+export async function prepareInitialDocument() {
+  const { name, params } = router.resolve(router.options.history.location)
+  await loadLocale(localeFromRouteParam(params.locale))
+  updateDocument({ name: name ?? undefined, params })
+}
+
+router.beforeEach(async ({ params }) => {
+  await loadLocale(localeFromRouteParam(params.locale))
 })
 
 router.afterEach((to, _from, failure) => {

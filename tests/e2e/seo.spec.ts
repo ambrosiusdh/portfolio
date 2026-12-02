@@ -18,6 +18,18 @@ test.describe('HTML metadata', () => {
       'ja_JP',
     )
 
+    await page.goto('/id/projects/bloom-app')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'id')
+    await expect(page).toHaveTitle('Bloom App | Portofolio')
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /pengelolaan persediaan/,
+    )
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+      'content',
+      'id_ID',
+    )
+
     await page.goto('/contact')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page).toHaveTitle('Contact | Portfolio')
@@ -42,11 +54,14 @@ test.describe('HTML metadata', () => {
     test.skip(!siteUrl, 'Requires a build with VITE_SITE_URL set')
     const origin = new URL(siteUrl ?? '').origin
 
-    await page.goto('/ja/projects/bloom-app?ref=showcase#decisions')
+    await page.goto('/id/projects/bloom-app?ref=showcase#decisions')
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      `${origin}/ja/projects/bloom-app`,
+      `${origin}/id/projects/bloom-app`,
     )
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="id"]'),
+    ).toHaveAttribute('href', `${origin}/id/projects/bloom-app`)
     await expect(
       page.locator('link[rel="alternate"][hreflang="ja"]'),
     ).toHaveAttribute('href', `${origin}/ja/projects/bloom-app`)
@@ -63,9 +78,10 @@ test.describe('HTML metadata', () => {
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (match) => match[1],
     )
-    expect(urls).toHaveLength(12)
+    expect(urls).toHaveLength(18)
     expect(new Set(urls).size).toBe(urls.length)
     expect(urls).toContain(`${origin}/ja/projects/bloom-app`)
+    expect(urls).toContain(`${origin}/id/projects/bloom-app`)
     expect(urls).toContain(`${origin}/contact`)
     expect(await (await request.get('/robots.txt')).text()).toContain(
       `Sitemap: ${origin}/sitemap.xml`,

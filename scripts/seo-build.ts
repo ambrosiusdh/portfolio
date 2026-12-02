@@ -1,12 +1,12 @@
 import type { Plugin } from 'vite'
-import { i18n } from '../src/i18n/index.ts'
+import { i18n, loadLocale } from '../src/i18n/index.ts'
 import {
+  defaultLocale,
   locales,
   localizedPath,
-  pageMetadata,
-  seoPages,
   type Locale,
-} from '../src/seo.ts'
+} from '../src/i18n/locales.ts'
+import { pageMetadata, seoPages } from '../src/seo.ts'
 
 function escapeMarkup(value: string) {
   return value
@@ -50,11 +50,13 @@ export function seoBuild(siteOrigin: string): Plugin {
     apply: 'build',
     generateBundle: {
       order: 'post',
-      handler(_options, bundle) {
+      async handler(_options, bundle) {
         const index = bundle['index.html']
         if (index?.type !== 'asset' || typeof index.source !== 'string') {
           this.error('Vite did not emit index.html for portfolio metadata.')
         }
+
+        await Promise.all(locales.map(loadLocale))
 
         const template = index.source
         const sitemapUrls: string[] = []
@@ -78,7 +80,7 @@ export function seoBuild(siteOrigin: string): Plugin {
         this.emitFile({
           type: 'asset',
           fileName: '404.html',
-          source: renderHtml(template, 'not-found', 'en', siteOrigin),
+          source: renderHtml(template, 'not-found', defaultLocale, siteOrigin),
         })
         this.emitFile({
           type: 'asset',

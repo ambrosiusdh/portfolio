@@ -1,8 +1,12 @@
 import { profileName } from './data/portfolio.ts'
 import { projectRouteName, projects } from './data/projects.ts'
-
-export const locales = ['en', 'ja'] as const
-export type Locale = (typeof locales)[number]
+import {
+  defaultLocale,
+  languages,
+  locales,
+  localizedPath,
+  type Locale,
+} from './i18n/locales.ts'
 
 export const seoPages = [
   {
@@ -36,10 +40,6 @@ export const seoPages = [
     descriptionKey: 'designSystem.description',
   },
 ]
-
-export function localizedPath(path: string, locale: Locale) {
-  return locale === 'en' ? path : path === '/' ? '/ja' : `/ja${path}`
-}
 
 export function pageMetadata(
   name: string | symbol | null | undefined,
@@ -85,7 +85,7 @@ export function pageMetadata(
       element: 'meta',
       attributes: {
         property: 'og:locale',
-        content: locale === 'ja' ? 'ja_JP' : 'en_US',
+        content: languages[locale].openGraph,
       },
     },
   )
@@ -101,7 +101,10 @@ export function pageMetadata(
     )
 
     for (const language of [...locales, 'x-default'] as const) {
-      const path = localizedPath(page.path, language === 'ja' ? 'ja' : 'en')
+      const path = localizedPath(
+        page.path,
+        language === 'x-default' ? defaultLocale : language,
+      )
       tags.push({
         element: 'link',
         attributes: {

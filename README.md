@@ -17,17 +17,17 @@ Open `/design-system` in the running app to review the color palette, responsive
 
 ## Languages
 
-English uses `/` and `/design-system`. Japanese uses `/ja` and `/ja/design-system`. The language switch keeps the current page, or takes visitors to the translated home page from a page-not-found view. The URL preserves the language on refresh and when shared.
+English uses unprefixed URLs. Japanese uses `/ja`, and Indonesian uses `/id`. The language links keep the current page, or take visitors to the translated home page from a page-not-found view. The URL preserves the language on refresh and when shared.
 
-Add user-facing text to both catalogs in `src/i18n/messages` and read it with Vue I18n in components. Add new pages under the shared locale route in `src/router/index.ts` so both languages use the same page component.
+Add user-facing text to all three catalogs in `src/i18n/messages` and read it with Vue I18n in components. Add new pages under the shared locale route in `src/router/index.ts` so each language uses the same page component.
 
 ## Projects
 
-The showcase is available at `/projects` and `/ja/projects`. Add a project slug, technologies, and repository links to `src/data/projects.ts`, then add the corresponding title, summary, and case study to both message catalogs. The router builds both detail URLs from the project slug.
+The showcase is available at `/projects`, `/ja/projects`, and `/id/projects`. Add a project slug, technologies, and repository links to `src/data/projects.ts`, then add the corresponding title, summary, and case study to each message catalog. The router builds the localized detail URLs from the project slug.
 
 ## Contact and résumé
 
-Both contact pages (`/contact` and `/ja/contact`) link to the public profiles in `src/data/contact.ts` and serve the same English PDF. Replace `src/assets/ambrosius-david-haryono-resume.pdf` to update the downloadable résumé.
+The contact pages link to the public profiles in `src/data/contact.ts` and serve the same English PDF. Replace `src/assets/ambrosius-david-haryono-resume.pdf` to update the downloadable résumé.
 
 ## Verification
 
@@ -41,7 +41,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Vitest checks shared components, translations for portfolio data, and project route resolution. Playwright starts Vite Preview to test the compiled app from `dist`. The browser suite checks user flows and direct visits to every public page in English and Japanese at 320 and 1440 pixels. Playwright writes run results to `test-results/e2e`.
+Vitest checks shared components, translations for portfolio data, and project route resolution. Playwright starts Vite Preview to test the compiled app from `dist`. The browser suite checks user flows and direct visits to every public page in English, Japanese, and Indonesian at 320 and 1440 pixels. Playwright writes run results to `test-results/e2e`.
 
 On Linux, add `--with-deps` when installing Chromium if system libraries are missing.
 

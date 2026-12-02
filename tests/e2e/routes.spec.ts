@@ -1,17 +1,34 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { locales, localizedPath } from '../../src/i18n/locales'
 
 const publicPages = [
-  { path: '', en: 'Ambrosius David Haryono', ja: 'Ambrosius David Haryono' },
-  { path: '/projects', en: 'Projects', ja: '制作実績' },
-  { path: '/projects/bloom-app', en: 'Bloom App', ja: 'Bloom App' },
+  {
+    path: '/',
+    en: 'Ambrosius David Haryono',
+    ja: 'Ambrosius David Haryono',
+    id: 'Ambrosius David Haryono',
+  },
+  { path: '/projects', en: 'Projects', ja: '制作実績', id: 'Proyek' },
+  {
+    path: '/projects/bloom-app',
+    en: 'Bloom App',
+    ja: 'Bloom App',
+    id: 'Bloom App',
+  },
   {
     path: '/projects/portfolio',
-    en: 'Bilingual Portfolio',
-    ja: '日英対応ポートフォリオ',
+    en: 'Multilingual Portfolio',
+    ja: '多言語対応ポートフォリオ',
+    id: 'Portofolio Multibahasa',
   },
-  { path: '/contact', en: 'Contact', ja: 'お問い合わせ' },
-  { path: '/design-system', en: 'Design system', ja: 'デザインシステム' },
+  { path: '/contact', en: 'Contact', ja: 'お問い合わせ', id: 'Kontak' },
+  {
+    path: '/design-system',
+    en: 'Design system',
+    ja: 'デザインシステム',
+    id: 'Sistem desain',
+  },
 ] as const
 
 const viewports = [
@@ -19,17 +36,14 @@ const viewports = [
   { width: 1440, height: 900 },
 ]
 
-for (const [locale, prefix] of [
-  ['en', ''],
-  ['ja', '/ja'],
-] as const) {
+for (const locale of locales) {
   test(`${locale} public pages pass automated accessibility checks`, async ({
     page,
   }) => {
     await page.setViewportSize(viewports[0])
 
     for (const route of publicPages) {
-      const path = `${prefix}${route.path}` || '/'
+      const path = localizedPath(route.path, locale)
       await test.step(path, async () => {
         await page.goto(path)
         await expect(
@@ -55,7 +69,7 @@ for (const [locale, prefix] of [
       page.on('pageerror', (error) => errors.push(error.message))
 
       for (const route of publicPages) {
-        const path = `${prefix}${route.path}` || '/'
+        const path = localizedPath(route.path, locale)
         await test.step(path, async () => {
           const response = await page.goto(path)
           expect(response?.status()).toBe(200)

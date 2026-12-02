@@ -2,6 +2,7 @@
   "site": {
     "name": "Portfolio",
     "primaryNavigation": "Primary",
+    "languageNavigation": "Languages",
     "skipToMain": "Skip to main content",
     "backToTop": "Back to top"
   },
@@ -55,7 +56,7 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "Case studies in retail software and bilingual frontend development.",
+    "description": "Case studies in retail software and multilingual frontend development.",
     "back": "All projects",
     "technologies": "Technologies",
     "resources": "Project resources",
@@ -82,12 +83,12 @@
         "outcome": "Family-run stores use Bloom App for daily sales, stock tracking, and reporting. The movement history gives staff a record they can use to investigate stock discrepancies."
       },
       "portfolio": {
-        "title": "Bilingual Portfolio",
+        "title": "Multilingual Portfolio",
         "category": "Frontend engineering",
-        "summary": "An English and Japanese engineering portfolio with shareable links and automated checks.",
-        "problem": "I needed a portfolio that recruiters could read and share in either language. A shared link needed to preserve the language and the section the reader was viewing.",
+        "summary": "An engineering portfolio in English, Japanese, and Indonesian with shareable links and automated checks.",
+        "problem": "I needed a portfolio that recruiters could read and share in their preferred supported language. A shared link needed to preserve the language and the section the reader was viewing.",
         "contribution": "I built the Vue and TypeScript site, its responsive layout and reusable components, and the verification workflow for production builds.",
-        "decisions": "The URL selects the language, with Japanese pages under /ja. Both languages use the same Vue components and message schema. Playwright verifies the compiled site through Vite Preview.",
+        "decisions": "The URL selects the language, with Japanese pages under /ja and Indonesian pages under /id. All languages use the same Vue components and message schema. Playwright verifies the compiled site through Vite Preview.",
         "outcome": "Visitors can open a page directly or switch languages while keeping their place. GitHub Actions runs formatting, linting, type checking, unit tests, the production build, and browser tests for pull requests into main."
       }
     }
