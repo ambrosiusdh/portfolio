@@ -4,9 +4,18 @@ import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import BaseCard from '../components/common/BaseCard.vue'
 import BaseTag from '../components/common/BaseTag.vue'
-import { experience, profileName, skillGroups } from '../data/portfolio'
+import ResumeDownload from '../components/portfolio/ResumeDownload.vue'
+import {
+  backendStack,
+  experience,
+  profileName,
+  skillGroups,
+} from '../data/portfolio'
+import { bloomProject, projectRouteName } from '../data/projects'
 
 const { t, locale } = useI18n()
+const bloomRoute = { name: projectRouteName(bloomProject.slug) }
+const featuredRoles = ['banking', 'authentication'] as const
 
 const monthFormatter = computed(
   () =>
@@ -24,36 +33,106 @@ function formatMonth(month: string) {
 
 <template>
   <div class="portfolio-home">
-    <section class="introduction" aria-labelledby="profile-name">
-      <div>
-        <p class="profile-role">{{ t('home.role') }}</p>
-        <h1 id="profile-name" lang="id">{{ profileName }}</h1>
+    <section class="introduction" aria-labelledby="profile-role">
+      <div class="intro-copy">
+        <p class="profile-name" lang="id">{{ profileName }}</p>
+        <h1 id="profile-role">{{ t('home.role') }}</h1>
+        <p class="profile-stack" lang="en">{{ backendStack }}</p>
         <p class="profile-description">{{ t('home.description') }}</p>
+        <p class="profile-location">
+          {{ t('home.location') }} · {{ t('home.relocation') }}
+        </p>
         <div class="home-links">
-          <RouterLink :to="{ name: 'projects' }">{{
-            t('home.projectsLink')
-          }}</RouterLink>
-          <RouterLink :to="{ name: 'contact' }">{{
-            t('home.contactLink')
-          }}</RouterLink>
+          <RouterLink class="action-link action-link--primary" :to="bloomRoute">
+            {{ t('home.bloomLink') }}
+          </RouterLink>
+          <ResumeDownload class="action-link" />
         </div>
       </div>
 
-      <BaseCard class="profile-details">
-        <dl>
-          <div>
-            <dt>{{ t('home.locationLabel') }}</dt>
-            <dd>{{ t('home.location') }}</dd>
-          </div>
-          <div>
-            <dt>{{ t('home.relocationLabel') }}</dt>
-            <dd>{{ t('home.relocation') }}</dd>
-          </div>
-        </dl>
-        <nav class="section-links" :aria-label="t('home.sectionNavigation')">
-          <a href="#skills">{{ t('home.skills.title') }}</a>
-          <a href="#experience">{{ t('home.experience.title') }}</a>
-        </nav>
+      <aside class="outcome-card" aria-labelledby="premium-outcome">
+        <h2 id="premium-outcome">{{ t('home.outcome.title') }}</h2>
+        <p class="outcome-value">
+          {{ t('home.outcome.value') }}
+          <span>{{ t('home.outcome.qualifier') }}</span>
+        </p>
+        <p>{{ t('home.outcome.description') }}</p>
+        <a href="#experience-banking">{{ t('home.outcome.link') }}</a>
+      </aside>
+    </section>
+
+    <section class="selected-work" aria-labelledby="selected-work">
+      <h2 id="selected-work">{{ t('home.proof.title') }}</h2>
+      <ul class="proof-grid" role="list">
+        <li v-for="role in featuredRoles" :key="role">
+          <h3>
+            <a :href="`#experience-${role}`">{{
+              t(`home.proof.${role}.title`)
+            }}</a>
+          </h3>
+          <p>{{ t(`home.proof.${role}.description`) }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <nav class="section-links" :aria-label="t('home.sectionNavigation')">
+      <a href="#experience">{{ t('home.experience.title') }}</a>
+      <a href="#bloom">{{ t('home.projectSection') }}</a>
+      <a href="#skills">{{ t('home.skills.title') }}</a>
+    </nav>
+
+    <section class="home-section" aria-labelledby="experience">
+      <h2 id="experience" tabindex="-1">{{ t('home.experience.title') }}</h2>
+      <ol class="experience-list" role="list">
+        <li v-for="group in experience" :key="group.employer" class="employer">
+          <h3>{{ group.employer }}</h3>
+          <ol class="experience-list roles" role="list">
+            <li v-for="position in group.roles" :key="position.id" class="role">
+              <h4 :id="`experience-${position.id}`" tabindex="-1">
+                {{ t(`home.experience.roles.${position.id}.title`) }}
+              </h4>
+              <p class="experience-period">
+                <time :datetime="position.startMonth">{{
+                  formatMonth(position.startMonth)
+                }}</time>
+                {{ t('home.experience.periodSeparator') }}
+                <time v-if="position.endMonth" :datetime="position.endMonth">{{
+                  formatMonth(position.endMonth)
+                }}</time>
+                <span v-else>{{ t('home.experience.present') }}</span>
+              </p>
+              <ul class="experience-highlights">
+                <li v-for="highlight in position.highlights" :key="highlight">
+                  {{
+                    t(
+                      `home.experience.roles.${position.id}.highlights.${highlight}`,
+                    )
+                  }}
+                </li>
+              </ul>
+              <p class="role-stack" lang="en">
+                {{ position.stack.join(' · ') }}
+              </p>
+            </li>
+          </ol>
+        </li>
+      </ol>
+      <p class="spoken-languages">{{ t('home.spokenLanguages') }}</p>
+    </section>
+
+    <section class="home-section" aria-labelledby="bloom">
+      <h2 id="bloom" tabindex="-1">{{ t('home.projectSection') }}</h2>
+      <BaseCard class="featured-project">
+        <h3>
+          <RouterLink :to="bloomRoute">{{
+            t('projects.items.bloom-app.title')
+          }}</RouterLink>
+        </h3>
+        <p>{{ t('projects.items.bloom-app.summary') }}</p>
+        <p>{{ t('projects.items.bloom-app.backendSummary') }}</p>
+        <a :href="bloomProject.repositories[0].url">{{
+          t('projects.repositories.backend')
+        }}</a>
       </BaseCard>
     </section>
 
@@ -70,163 +149,235 @@ function formatMonth(month: string) {
         </BaseCard>
       </div>
     </section>
-
-    <section class="home-section" aria-labelledby="experience">
-      <h2 id="experience" tabindex="-1">{{ t('home.experience.title') }}</h2>
-      <ol class="experience-list" role="list">
-        <li
-          v-for="position in experience"
-          :key="position.id"
-          class="experience-entry"
-        >
-          <p class="experience-period">
-            <time :datetime="position.startMonth">{{
-              formatMonth(position.startMonth)
-            }}</time>
-            {{ t('home.experience.periodSeparator') }}
-            <time v-if="position.endMonth" :datetime="position.endMonth">
-              {{ formatMonth(position.endMonth) }}
-            </time>
-            <span v-else>{{ t('home.experience.present') }}</span>
-          </p>
-          <div>
-            <h3>{{ position.employer }}</h3>
-            <p class="position-title">
-              {{ t(`home.experience.roles.${position.id}.title`) }}
-            </p>
-            <ul class="experience-highlights">
-              <li v-for="highlight in position.highlights" :key="highlight">
-                {{
-                  t(
-                    `home.experience.roles.${position.id}.highlights.${highlight}`,
-                  )
-                }}
-              </li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
   </div>
 </template>
 
 <style scoped lang="scss">
 .portfolio-home {
   display: grid;
-  gap: clamp(3rem, 6vw, 5rem);
+  gap: clamp(2rem, 5vw, 4rem);
 }
 
 .introduction {
   display: grid;
-  align-items: end;
+  align-items: center;
   gap: var(--space-6);
 }
 
 h1,
 h2,
 h3,
-p,
-dl,
-dd {
+h4,
+p {
   margin: 0;
 }
 
-.profile-role {
-  margin-block-end: var(--space-3);
+.intro-copy {
+  min-inline-size: 0;
+}
+
+.profile-name,
+.profile-stack,
+h2,
+.employer > h3 {
   color: var(--color-accent);
-  font-size: var(--text-lead);
-  font-weight: 600;
+}
+
+.profile-name,
+.profile-stack {
+  font-weight: 650;
 }
 
 h1 {
-  max-inline-size: 13ch;
-  font-size: var(--text-display);
+  margin-block: var(--space-2) var(--space-3);
+  font-size: clamp(2.375rem, 1.85rem + 3vw, 4.6rem);
   line-height: var(--line-tight);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.05em;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
+h1:lang(ja) {
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
 .profile-description {
-  max-inline-size: 50ch;
-  margin-block-start: var(--space-5);
-  color: var(--color-muted);
+  max-inline-size: 52ch;
+  margin-block-start: var(--space-4);
   font-size: var(--text-lead);
 }
 
-.home-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-5);
-  margin-block-start: var(--space-3);
-}
-
-.home-links a {
-  display: inline-flex;
-  min-block-size: var(--size-control);
-  align-items: center;
-  font-weight: 600;
-}
-
-.profile-details dl {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.profile-details dt,
+.profile-location,
+.role-stack,
+.spoken-languages,
 .experience-period {
   color: var(--color-muted);
   font-size: var(--text-small);
 }
 
-.profile-details dd {
-  font-weight: 600;
+.profile-location {
+  margin-block-start: var(--space-3);
 }
 
-.section-links {
+.home-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-4);
-  margin-block-start: var(--space-4);
-  padding-block-start: var(--space-2);
-  border-block-start: 1px solid var(--color-divider);
+  gap: var(--space-3);
+  margin-block-start: var(--space-5);
 }
 
+.outcome-card {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-divider);
+  border-block-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-tint);
+}
+
+.outcome-card h2 {
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.outcome-card .outcome-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  margin-block: var(--space-2);
+  color: var(--color-accent);
+  font-size: clamp(3rem, 9vw, 5.25rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.outcome-value span {
+  font-size: var(--text-small);
+  line-height: var(--line-body);
+  letter-spacing: normal;
+}
+
+.outcome-card a,
+.featured-project > a,
 .section-links a {
   display: inline-flex;
   min-block-size: var(--size-control);
   align-items: center;
-  font-size: var(--text-small);
 }
 
+.outcome-card a {
+  margin-block-start: var(--space-2);
+  font-weight: 650;
+}
+
+.selected-work,
 .home-section {
-  padding-block-start: var(--space-6);
+  padding-block-start: var(--space-5);
   border-block-start: 1px solid var(--color-divider);
 }
 
-h2 {
+.selected-work > h2,
+.home-section > h2 {
   margin-block-end: var(--space-5);
-  scroll-margin-block-start: var(--space-4);
   font-size: var(--text-heading);
   line-height: 1.2;
   letter-spacing: -0.035em;
 }
 
-h3 {
+h2,
+h4 {
+  scroll-margin-block-start: var(--space-4);
+}
+
+h3,
+h4 {
   font-size: var(--text-lead);
   line-height: 1.4;
 }
 
+.proof-grid,
+.experience-list,
+.skill-tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proof-grid,
 .skill-grid {
   display: grid;
   gap: var(--space-3);
 }
 
-.skill-tags,
-.experience-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.proof-grid li {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-divider);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.proof-grid a {
+  display: inline-flex;
+  min-block-size: var(--size-control);
+  align-items: center;
+}
+
+.proof-grid p,
+.featured-project p {
+  max-inline-size: 64ch;
+  margin-block-start: var(--space-2);
+}
+
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin-block: calc(-1 * var(--space-4));
+  font-size: var(--text-small);
+}
+
+.employer + .employer {
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.roles {
+  display: grid;
+  gap: var(--space-5);
+  margin-block-start: var(--space-3);
+}
+
+.role {
+  display: grid;
+  column-gap: var(--space-5);
+}
+
+.experience-period {
+  margin-block-start: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.experience-highlights {
+  display: grid;
+  max-inline-size: 72ch;
+  gap: var(--space-2);
+  margin-block: var(--space-3) var(--space-2);
+  padding-inline-start: 1.25em;
+}
+
+.spoken-languages {
+  margin-block-start: var(--space-5);
+}
+
+.featured-project {
+  padding: var(--space-5);
 }
 
 .skill-tags {
@@ -236,56 +387,30 @@ h3 {
   margin-block-start: var(--space-3);
 }
 
-.experience-entry {
-  display: grid;
-  gap: var(--space-2);
-  padding-block: var(--space-5);
-}
-
-.experience-entry:first-child {
-  padding-block-start: 0;
-}
-
-.experience-entry:last-child {
-  padding-block-end: 0;
-}
-
-.experience-entry + .experience-entry {
-  border-block-start: 1px solid var(--color-divider);
-}
-
-.experience-period {
-  font-variant-numeric: tabular-nums;
-}
-
-.position-title {
-  margin-block-start: var(--space-1);
-  color: var(--color-muted);
-}
-
-.experience-highlights {
-  display: grid;
-  gap: var(--space-2);
-  max-inline-size: 68ch;
-  margin-block: var(--space-3) 0;
-  padding-inline-start: 1.25em;
-}
-
 @media (min-width: 42rem) {
+  .proof-grid,
   .skill-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .experience-entry {
-    grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
-    gap: var(--space-6);
+  .role {
+    grid-template-columns: minmax(9.5rem, 1fr) minmax(0, 4fr);
+  }
+
+  .role > :is(h4, ul, .role-stack) {
+    grid-column: 2;
+  }
+
+  .experience-period {
+    grid-column: 1;
+    grid-row: 1;
   }
 }
 
 @media (min-width: 56rem) {
   .introduction {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem);
-    column-gap: var(--space-7);
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
+    gap: var(--space-7);
   }
 }
 </style>

@@ -1,17 +1,18 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --color-canvas: #161814;
-  --color-surface: #20241d;
-  --color-text: #f4f5ec;
-  --color-muted: #b8bdb0;
-  --color-border: #767e70;
-  --color-divider: #3b4237;
-  --color-accent: #def788;
-  --color-accent-hover: #eefbbd;
-  --color-on-accent: #222916;
+  --color-canvas: #f7f8f2;
+  --color-surface: #fff;
+  --color-text: #172822;
+  --color-muted: #495d52;
+  --color-border: #77897d;
+  --color-divider: #d4dfd5;
+  --color-accent: #185638;
+  --color-accent-hover: #0c3926;
+  --color-on-accent: #fff;
+  --color-tint: #edf4eb;
 
-  --font-sans: system-ui, 'Yu Gothic UI', Meiryo, sans-serif;
+  --font-sans: system-ui, 'Hiragino Sans', 'Yu Gothic UI', Meiryo, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --text-small: 0.875rem;
   --text-body: 1rem;

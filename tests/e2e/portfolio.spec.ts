@@ -15,10 +15,10 @@ test('loads the production home page at a mobile viewport', async ({
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   const heading = page
     .getByRole('main')
-    .getByRole('heading', { level: 1, name: 'Ambrosius David Haryono' })
+    .getByRole('heading', { level: 1, name: 'Backend Software Engineer' })
   await expect(heading).toBeVisible()
   await expect(
-    page.getByRole('main').getByText(/I have 7\+ years/),
+    page.getByRole('main').getByText(/7\+ years in banking/),
   ).toBeVisible()
   await expect(page.getByRole('banner')).toBeVisible()
   await expect(page.getByRole('contentinfo')).toBeVisible()
@@ -55,7 +55,11 @@ test('keeps the homepage section and localizes the career timeline when switchin
   await expect(experience.getByRole('heading', { level: 3 })).toHaveText([
     'OCBC Indonesia',
     'Blibli',
-    'Blibli',
+  ])
+  await expect(experience.getByRole('heading', { level: 4 })).toHaveText([
+    'Software Engineer',
+    'Software Development Engineer, Authentication Squad',
+    'Software Development Engineer, Warehouse Squad',
   ])
   await expect(experience.locator('time').first()).toHaveAttribute(
     'datetime',

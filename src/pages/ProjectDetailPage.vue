@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import BaseCard from '../components/common/BaseCard.vue'
+import BloomCheckout from '../components/portfolio/BloomCheckout.vue'
 import ProjectTechnologies from '../components/portfolio/ProjectTechnologies.vue'
 import type { Project } from '../data/projects'
 
@@ -20,6 +21,16 @@ const sections = ['problem', 'contribution', 'decisions', 'outcome'] as const
     <header class="page-intro">
       <h1>{{ t(`projects.items.${project.slug}.title`) }}</h1>
       <p>{{ t(`projects.items.${project.slug}.summary`) }}</p>
+      <p v-if="project.slug === 'bloom-app'">
+        {{ t('projects.items.bloom-app.backendSummary') }}
+      </p>
+      <ul class="repository-links" role="list">
+        <li v-for="repository in project.repositories" :key="repository.url">
+          <a class="action-link" :href="repository.url">
+            {{ t(`projects.repositories.${repository.label}`) }}
+          </a>
+        </li>
+      </ul>
     </header>
 
     <div class="case-study">
@@ -33,6 +44,9 @@ const sections = ['problem', 'contribution', 'decisions', 'outcome'] as const
             {{ t(`projects.sections.${section}`) }}
           </h2>
           <p>{{ t(`projects.items.${project.slug}.${section}`) }}</p>
+          <BloomCheckout
+            v-if="project.slug === 'bloom-app' && section === 'decisions'"
+          />
         </section>
       </div>
 
@@ -40,18 +54,6 @@ const sections = ['problem', 'contribution', 'decisions', 'outcome'] as const
         <BaseCard>
           <h2>{{ t('projects.technologies') }}</h2>
           <ProjectTechnologies :technologies="project.technologies" />
-
-          <h2 class="repository-heading">{{ t('projects.sourceCode') }}</h2>
-          <ul class="repository-links" role="list">
-            <li
-              v-for="repository in project.repositories"
-              :key="repository.url"
-            >
-              <a :href="repository.url">{{
-                t(`projects.repositories.${repository.label}`)
-              }}</a>
-            </li>
-          </ul>
         </BaseCard>
       </aside>
     </div>
@@ -118,22 +120,13 @@ const sections = ['problem', 'contribution', 'decisions', 'outcome'] as const
   font-size: var(--text-lead);
 }
 
-.project-resources .repository-heading {
-  margin-block-start: var(--space-5);
-}
-
 .repository-links {
-  display: grid;
-  justify-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.repository-links a {
-  display: inline-flex;
-  min-block-size: var(--size-control);
-  align-items: center;
 }
 
 @media (min-width: 50rem) {

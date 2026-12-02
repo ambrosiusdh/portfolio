@@ -24,12 +24,15 @@ test.each(locales)(
     const keys = [
       ...professionalProfiles.map(({ id }) => `contact.profiles.${id}`),
       ...skillGroups.map(({ id }) => `home.skills.groups.${id}`),
-      ...experience.flatMap(({ id, highlights }) => [
-        `home.experience.roles.${id}.title`,
-        ...highlights.map(
-          (highlight) => `home.experience.roles.${id}.highlights.${highlight}`,
-        ),
-      ]),
+      ...experience.flatMap(({ roles }) =>
+        roles.flatMap(({ id, highlights }) => [
+          `home.experience.roles.${id}.title`,
+          ...highlights.map(
+            (highlight) =>
+              `home.experience.roles.${id}.highlights.${highlight}`,
+          ),
+        ]),
+      ),
       ...projects.flatMap(({ slug, repositories }) => [
         ...projectFields.map((field) => `projects.items.${slug}.${field}`),
         ...repositories.map(({ label }) => `projects.repositories.${label}`),

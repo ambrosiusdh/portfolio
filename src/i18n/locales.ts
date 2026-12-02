@@ -1,7 +1,7 @@
 export const languages = {
-  en: { label: 'English', openGraph: 'en_US' },
-  ja: { label: '日本語', openGraph: 'ja_JP' },
-  id: { label: 'Bahasa Indonesia', openGraph: 'id_ID' },
+  en: { label: 'English', shortLabel: 'EN', openGraph: 'en_US' },
+  ja: { label: '日本語', shortLabel: '日本語', openGraph: 'ja_JP' },
+  id: { label: 'Bahasa Indonesia', shortLabel: 'ID', openGraph: 'id_ID' },
 } as const
 
 export type Locale = keyof typeof languages

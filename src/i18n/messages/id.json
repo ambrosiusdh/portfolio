@@ -8,12 +8,8 @@
   },
   "home": {
     "role": "Pengembang Backend",
-    "description": "Selama lebih dari 7 tahun, saya mengembangkan perangkat lunak untuk perbankan dan e-commerce. Kini saya berfokus pada backend Java dan Spring Boot untuk pendaftaran nasabah digital, autentikasi, dan sistem pesan berbasis peristiwa.",
-    "projectsLink": "Lihat proyek",
-    "contactLink": "Hubungi saya",
-    "locationLabel": "Domisili",
+    "description": "Lebih dari 7 tahun di perbankan dan e-commerce, mengembangkan layanan backend untuk pendaftaran nasabah digital, autentikasi, dan sistem pesan berbasis peristiwa.",
     "location": "Jakarta, Indonesia",
-    "relocationLabel": "Relokasi",
     "relocation": "Terbuka untuk pindah ke Jepang",
     "sectionNavigation": "Daftar isi halaman",
     "skills": {
@@ -33,7 +29,7 @@
         "banking": {
           "title": "Pengembang Perangkat Lunak",
           "highlights": {
-            "onboarding": "Memimpin perancangan dan implementasi pembukaan deposito berjangka secara digital bersama tim di Indonesia dan Singapura, termasuk alur pendanaan dari beberapa rekening.",
+            "onboarding": "Memimpin perancangan dan implementasi pembukaan deposito berjangka secara digital bersama tim di Indonesia dan Singapura. Alurnya mendukung pendanaan dari beberapa rekening melalui validasi saldo, pemindahan dana berdasarkan kondisi, dan penempatan deposito secara asinkron.",
             "premiumOnboarding": "Menghadirkan proses digital untuk nasabah yang beralih ke layanan perbankan premium, sehingga ikut mengurangi waktu pendaftaran sekitar 80% berdasarkan estimasi.",
             "workerRecovery": "Mengembangkan kerangka kerja worker berbasis PostgreSQL yang mengambil tugas dengan penguncian baris. Menambahkan percobaan ulang yang dapat dikonfigurasi dan pemulihan tugas berdasarkan batas waktu.",
             "reactivePerformance": "Mengatur ulang tahap awal pendaftaran dengan Project Reactor agar permintaan data dan operasi basis data dapat berjalan bersamaan. Dalam pengujian berulang dengan Postman, waktu respons turun dari 1–3 detik menjadi 300–1.000 milidetik."
@@ -56,6 +52,27 @@
           }
         }
       }
+    },
+    "bloomLink": "Lihat studi kasus Bloom App",
+    "projectSection": "Proyek unggulan",
+    "spokenLanguages": "Bahasa · Indonesia (bahasa ibu), Inggris (tingkat profesional), Jepang (percakapan dasar)",
+    "outcome": {
+      "title": "OCBC Indonesia · Perbankan premium",
+      "value": "80%",
+      "description": "Pengurangan waktu pendaftaran bagi nasabah yang beralih ke layanan perbankan premium.",
+      "link": "Lihat pengalaman di OCBC",
+      "qualifier": "perkiraan"
+    },
+    "proof": {
+      "title": "Pengalaman backend pilihan",
+      "banking": {
+        "title": "OCBC · Pembukaan deposito berjangka",
+        "description": "Memimpin perancangan dan implementasi pendanaan dari beberapa rekening bersama tim di Indonesia dan Singapura."
+      },
+      "authentication": {
+        "title": "Blibli · Autentikasi dan sistem pesan",
+        "description": "Menerapkan autentikasi JWT berbasis tenant dengan JWKS serta memisahkan pengiriman OTP dari notifikasi umum di Kafka."
+      }
     }
   },
   "projects": {
@@ -64,7 +81,6 @@
     "back": "Semua proyek",
     "technologies": "Teknologi",
     "resources": "Informasi proyek",
-    "sourceCode": "Kode sumber",
     "repositories": {
       "backend": "Backend di GitHub",
       "frontend": "Frontend di GitHub",
@@ -83,8 +99,27 @@
         "summary": "Sistem kasir dan pengelolaan persediaan yang digunakan setiap hari oleh toko ritel keluarga.",
         "problem": "Staf toko perlu mencatat penjualan, memeriksa stok, dan menelusuri perubahan persediaan saat jumlah barang tidak sesuai dengan catatan.",
         "contribution": "Saya membuat antarmuka kasir dengan React serta backend dengan Spring Boot untuk penjualan, pelacakan stok, dan pelaporan. Saya juga membuat riwayat perubahan stok yang mencatat jumlah, jenis perubahan, referensi transaksi, dan waktu kejadian.",
-        "decisions": "Saya memusatkan pembaruan stok dalam layanan persediaan khusus dan memproses penjualan dalam transaksi basis data. Saat penjualan terjadi bersamaan, penguncian pesimistis pada baris PostgreSQL memastikan pembaruan catatan stok yang sama berjalan bergantian.",
-        "outcome": "Toko yang dikelola keluarga menggunakan Bloom App untuk transaksi harian, pelacakan stok, dan pelaporan. Staf dapat menggunakan riwayat perubahan stok untuk mencari penyebab selisih persediaan."
+        "decisions": "Checkout menggunakan satu transaksi Spring untuk menyimpan penjualan dan perubahan persediaan. Layanan persediaan mencatat pergerakan stok dan riwayat audit saat memperbarui jumlah barang.",
+        "outcome": "Toko yang dikelola keluarga menggunakan Bloom App untuk transaksi harian, pelacakan stok, dan pelaporan. Staf dapat menggunakan riwayat perubahan stok untuk mencari penyebab selisih persediaan.",
+        "backendSummary": "Saya membangun pemrosesan penjualan transaksional dengan Java dan Spring Boot, menggunakan PostgreSQL untuk pembaruan stok dan riwayat audit persediaan.",
+        "checkout": {
+          "title": "Transaksi checkout",
+          "validate": "Periksa stok",
+          "save": "Simpan penjualan",
+          "update": "Kurangi stok dan catat pergerakan",
+          "commit": "Selesaikan transaksi",
+          "failure": "Jika pembaruan stok ditolak, batalkan penyimpanan penjualan dan perubahan persediaan.",
+          "checkoutSource": "Lihat kode checkout",
+          "auditTitle": "Penelusuran pergerakan stok",
+          "auditDescription": "Staf dapat menggunakan nomor referensi penjualan untuk menelusuri selisih stok hingga ke transaksi terkait.",
+          "example": "Contoh catatan persediaan",
+          "sku": "SKU",
+          "movement": "Jenis pergerakan",
+          "stock": "Stok sebelum → sesudah",
+          "reference": "Referensi penjualan",
+          "auditSource": "Lihat kode pergerakan stok",
+          "recordedAt": "Waktu pencatatan"
+        }
       },
       "portfolio": {
         "title": "Portofolio Multibahasa",
@@ -107,7 +142,7 @@
     },
     "resumeTitle": "CV",
     "resumeDescription": "PDF berbahasa Inggris yang merangkum pengalaman kerja, keahlian teknis, dan proyek pilihan saya.",
-    "resumeDownload": "Unduh CV (PDF)"
+    "resumeDownload": "Unduh CV (PDF bahasa Inggris)"
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

@@ -6,7 +6,9 @@ test('opens both case studies from the portfolio and shows their public source l
   page,
 }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Explore projects' }).click()
+  await page.getByRole('link', { name: 'View Bloom App case study' }).click()
+  await expect(page).toHaveURL('/projects/bloom-app')
+  await page.getByRole('link', { name: 'All projects' }).click()
   await expect(page).toHaveURL('/projects')
   await expect(page).toHaveTitle('Projects | Portfolio')
 
@@ -29,7 +31,11 @@ test('opens both case studies from the portfolio and shows their public source l
   ).toBeVisible()
   await expect(
     main.getByRole('region', { name: 'Technical decisions' }),
-  ).toContainText('PostgreSQL row locks')
+  ).toContainText('one Spring transaction')
+  await expect(
+    main.getByRole('heading', { name: 'Checkout transaction' }),
+  ).toBeVisible()
+  await expect(main.getByText('SALE-DEMO-001')).toBeVisible()
   await expect(
     main.getByRole('link', { name: 'Backend on GitHub' }),
   ).toHaveAttribute('href', 'https://github.com/ambrosiusdh/bloom-app')
@@ -80,7 +86,10 @@ test('shows the localized recovery page for an unknown project slug', async ({
   await expect(page).toHaveTitle('ページが見つかりません | ポートフォリオ')
   await page.getByRole('link', { name: 'ポートフォリオに戻る' }).click()
   await expect(page).toHaveURL('/ja')
-  await page.getByRole('link', { name: '制作実績を見る' }).click()
+  await page
+    .getByRole('navigation', { name: 'メインナビゲーション' })
+    .getByRole('link', { name: '制作実績' })
+    .click()
   await expect(page).toHaveURL('/ja/projects')
   await expect(
     page.getByRole('heading', { name: '制作実績', level: 1 }),

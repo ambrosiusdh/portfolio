@@ -44,3 +44,32 @@ a:hover {
   color: var(--color-muted);
   font-size: var(--text-lead);
 }
+
+.action-link {
+  display: inline-flex;
+  min-block-size: var(--size-control);
+  max-inline-size: 100%;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.action-link:hover {
+  border-color: var(--color-accent);
+  background: var(--color-tint);
+}
+
+.action-link--primary {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.action-link--primary:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}

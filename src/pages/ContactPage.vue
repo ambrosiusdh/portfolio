@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import resumeUrl from '../assets/ambrosius-david-haryono-resume.pdf?url&no-inline'
 import BaseCard from '../components/common/BaseCard.vue'
-import { professionalProfiles, resumeFilename } from '../data/contact'
+import ResumeDownload from '../components/portfolio/ResumeDownload.vue'
+import { professionalProfiles } from '../data/contact'
 
 const { t } = useI18n()
 </script>
@@ -27,14 +27,7 @@ const { t } = useI18n()
       <BaseCard class="contact-card">
         <h2 id="resume" tabindex="-1">{{ t('contact.resumeTitle') }}</h2>
         <p>{{ t('contact.resumeDescription') }}</p>
-        <a
-          class="resume-link"
-          :href="resumeUrl"
-          :download="resumeFilename"
-          hreflang="en"
-        >
-          {{ t('contact.resumeDownload') }}
-        </a>
+        <ResumeDownload class="action-link" />
       </BaseCard>
     </div>
   </div>
@@ -75,8 +68,7 @@ const { t } = useI18n()
   list-style: none;
 }
 
-.profile-links a,
-.resume-link {
+.profile-links a {
   display: inline-flex;
   min-block-size: var(--size-control);
   align-items: center;

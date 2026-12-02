@@ -8,12 +8,8 @@
   },
   "home": {
     "role": "Backend Software Engineer",
-    "description": "I have 7+ years of software engineering experience across banking and e-commerce. I focus on Java and Spring Boot backend services for digital onboarding, authentication, and event-driven messaging.",
-    "projectsLink": "Explore projects",
-    "contactLink": "Get in touch",
-    "locationLabel": "Based in",
+    "description": "7+ years in banking and e-commerce, building backend services for digital onboarding, authentication, and event-driven messaging.",
     "location": "Jakarta, Indonesia",
-    "relocationLabel": "Relocation",
     "relocation": "Open to relocating to Japan",
     "sectionNavigation": "On this page",
     "skills": {
@@ -33,7 +29,7 @@
         "banking": {
           "title": "Software Engineer",
           "highlights": {
-            "onboarding": "Led the design and implementation of digital time deposit onboarding with teams in Indonesia and Singapore, including workflows that fund a deposit from multiple accounts.",
+            "onboarding": "Led the design and implementation of digital time deposit onboarding with teams in Indonesia and Singapore. The workflow supports multi-account funding with balance validation, conditional fund sweeps, and asynchronous deposit placement.",
             "premiumOnboarding": "Delivered digital onboarding for existing customers upgrading to premium banking, contributing to an estimated 80% reduction in onboarding time.",
             "workerRecovery": "Extended a PostgreSQL-backed worker framework that uses row-level locks to claim jobs. Added configurable retries and timeout-based recovery for stalled tasks.",
             "reactivePerformance": "Restructured onboarding initialization with Project Reactor to run inquiries and database operations concurrently. API response times went from 1–3 seconds to 300–1,000 milliseconds in repeated Postman tests."
@@ -56,6 +52,27 @@
           }
         }
       }
+    },
+    "bloomLink": "View Bloom App case study",
+    "projectSection": "Featured project",
+    "spokenLanguages": "Languages · Indonesian (native), English (professional working), Japanese (basic conversational)",
+    "outcome": {
+      "title": "OCBC Indonesia · Premium banking",
+      "value": "80%",
+      "description": "Reduction in onboarding time for existing customers upgrading to premium banking.",
+      "link": "View OCBC experience",
+      "qualifier": "estimated"
+    },
+    "proof": {
+      "title": "Selected backend work",
+      "banking": {
+        "title": "OCBC · Time Deposit onboarding",
+        "description": "Led design and implementation of multi-account funding with engineering teams in Indonesia and Singapore."
+      },
+      "authentication": {
+        "title": "Blibli · Authentication and messaging",
+        "description": "Implemented tenant-based JWT authentication with JWKS and isolated time-sensitive OTP traffic in Kafka."
+      }
     }
   },
   "projects": {
@@ -64,7 +81,6 @@
     "back": "All projects",
     "technologies": "Technologies",
     "resources": "Project resources",
-    "sourceCode": "Source code",
     "repositories": {
       "backend": "Backend on GitHub",
       "frontend": "Frontend on GitHub",
@@ -83,8 +99,27 @@
         "summary": "A point-of-sale and inventory system used daily by family-run retail stores.",
         "problem": "Staff needed to record sales, see what was in stock, and trace inventory changes when quantities did not match.",
         "contribution": "I built a React cashier interface and a Spring Boot backend for sales, stock tracking, and reporting. I also implemented an inventory movement history with quantities, movement types, transaction references, and timestamps.",
-        "decisions": "I centralized stock changes in a dedicated inventory service and made sales processing transactional. For concurrent sales, I used pessimistic locking with PostgreSQL row locks to serialize updates to the same stock record.",
-        "outcome": "Family-run stores use Bloom App for daily sales, stock tracking, and reporting. The movement history gives staff a record they can use to investigate stock discrepancies."
+        "decisions": "Checkout uses one Spring transaction for the sale and inventory writes. The inventory service records a stock movement and an audit entry alongside the quantity update.",
+        "outcome": "Family-run stores use Bloom App for daily sales, stock tracking, and reporting. The movement history gives staff a record they can use to investigate stock discrepancies.",
+        "backendSummary": "I built transactional sales processing in Java and Spring Boot, with PostgreSQL stock updates and an inventory audit trail.",
+        "checkout": {
+          "title": "Checkout transaction",
+          "validate": "Validate stock",
+          "save": "Save sale",
+          "update": "Deduct stock and record movements",
+          "commit": "Commit checkout",
+          "failure": "If a stock update is rejected, roll back the sale and inventory writes.",
+          "checkoutSource": "View checkout code",
+          "auditTitle": "Tracing inventory movements",
+          "auditDescription": "Staff can use the sale reference to trace a stock discrepancy back to the corresponding sale.",
+          "example": "Illustrative inventory record",
+          "sku": "SKU",
+          "movement": "Movement",
+          "stock": "Stock before → after",
+          "reference": "Sale reference",
+          "auditSource": "View stock movement code",
+          "recordedAt": "Recorded at"
+        }
       },
       "portfolio": {
         "title": "Multilingual Portfolio",
@@ -107,7 +142,7 @@
     },
     "resumeTitle": "Résumé",
     "resumeDescription": "An English PDF covering my work experience, technical skills, and selected project work.",
-    "resumeDownload": "Download résumé (PDF)"
+    "resumeDownload": "Download résumé (English PDF)"
   },
   "notFound": {
     "title": "Page not found",
