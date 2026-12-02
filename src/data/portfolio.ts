@@ -5,6 +5,7 @@ export const skillGroups = [
     id: 'backend',
     skills: [
       'Java',
+      'Maven',
       'Spring Boot',
       'Spring Data JPA',
       'Project Reactor',
@@ -20,11 +21,13 @@ export const skillGroups = [
     skills: [
       'Docker',
       'Kubernetes',
+      'OpenShift',
       'Jenkins',
       'Argo CD',
       'JUnit',
       'Playwright',
       'Datadog',
+      'Kibana',
     ],
   },
 ] as const
@@ -35,20 +38,25 @@ export const experience = [
     employer: 'OCBC Indonesia',
     startMonth: '2026-05',
     endMonth: null,
-    highlights: ['onboarding', 'workerRecovery'],
+    highlights: [
+      'onboarding',
+      'premiumOnboarding',
+      'workerRecovery',
+      'reactivePerformance',
+    ],
   },
   {
     id: 'authentication',
     employer: 'Blibli',
     startMonth: '2025-03',
     endMonth: '2026-05',
-    highlights: ['signingKeys', 'messageIsolation'],
+    highlights: ['signingKeys', 'messageIsolation', 'productionIncident'],
   },
   {
     id: 'warehouse',
     employer: 'Blibli',
     startMonth: '2019-03',
     endMonth: '2025-03',
-    highlights: ['modernization', 'migration'],
+    highlights: ['modernization', 'migration', 'teamLeadership'],
   },
 ] as const
