@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal software engineering portfolio built with Vue 3, TypeScript, and Vite.
+Personal software engineering portfolio built with Vue 3, TypeScript, and Vite. It presents my backend engineering experience and project case studies in English, Japanese, and Indonesian.
 
 ## Local development
 
@@ -11,25 +11,38 @@ npm ci
 npm run dev
 ```
 
+Open the local URL printed by Vite. To inspect the production build locally, run `npm run build` followed by `npm run preview`.
+
+## Public pages
+
+| Page          | English               | Japanese                 | Indonesian               |
+| ------------- | --------------------- | ------------------------ | ------------------------ |
+| Home          | `/`                   | `/ja`                    | `/id`                    |
+| Projects      | `/projects`           | `/ja/projects`           | `/id/projects`           |
+| Bloom App     | `/projects/bloom-app` | `/ja/projects/bloom-app` | `/id/projects/bloom-app` |
+| Portfolio     | `/projects/portfolio` | `/ja/projects/portfolio` | `/id/projects/portfolio` |
+| Contact       | `/contact`            | `/ja/contact`            | `/id/contact`            |
+| Design system | `/design-system`      | `/ja/design-system`      | `/id/design-system`      |
+
 ## Design system
 
 Open `/design-system` in the running app to review the color palette, responsive typography, spacing scale, and component examples. Semantic CSS custom properties live in `src/assets/_tokens.scss`. The components in `src/components/common` consume those properties and accept content through slots. Use `BaseButton` for actions, ordinary links for navigation, `BaseCard` to group related content, and `BaseTag` for short labels.
 
-## Languages
+## Updating content
 
-English uses unprefixed URLs. Japanese uses `/ja`, and Indonesian uses `/id`. The language links keep the current page, or take visitors to the translated home page from a page-not-found view. The URL preserves the language on refresh and when shared.
+- Update the homepage profile, skill groups, and work history in [`src/data/portfolio.ts`](src/data/portfolio.ts). Update visible copy in all three [translation catalogs](src/i18n/messages).
+- Add project slugs, technologies, and links in [`src/data/projects.ts`](src/data/projects.ts). Add each project's title, summary, and case study to the catalogs. The route and SEO entries are generated from the project list.
+- Update professional profiles in [`src/data/contact.ts`](src/data/contact.ts). To update the download, replace the [English résumé PDF](src/assets/ambrosius-david-haryono-resume.pdf) shared by all three contact pages.
 
-Add user-facing text to all three catalogs in `src/i18n/messages` and read it with Vue I18n in components. Add new pages under the shared locale route in `src/router/index.ts` so each language uses the same page component.
+## Routing and SEO
 
-## Projects
+The language is part of the URL, so a translated link can be shared or refreshed. Vue Router uses the same components for all three languages. Language links preserve the current page, query, and section when an equivalent page exists.
 
-The showcase is available at `/projects`, `/ja/projects`, and `/id/projects`. Add a project slug, technologies, and repository links to `src/data/projects.ts`, then add the corresponding title, summary, and case study to each message catalog. The router builds the localized detail URLs from the project slug.
-
-## Contact and résumé
-
-The contact pages link to the public profiles in `src/data/contact.ts` and serve the same English PDF. Replace `src/assets/ambrosius-david-haryono-resume.pdf` to update the downloadable résumé.
+[`scripts/seo-build.ts`](scripts/seo-build.ts) writes an HTML entry for each public URL with its title, description, and sharing metadata already in the HTML. Vue renders the page content in the browser and updates metadata after navigation. When adding a public page, update both the [router](src/router/index.ts) and the shared [SEO page list](src/seo.ts).
 
 ## Verification
+
+To run the sitemap and canonical URL checks locally, set `VITE_SITE_URL` to `https://portfolio.example` in the same terminal before building and testing. In Bash, run `export VITE_SITE_URL=https://portfolio.example`. In PowerShell, run `$env:VITE_SITE_URL = 'https://portfolio.example'`. GitHub Actions already sets this test value.
 
 ```sh
 npm run format:check
@@ -41,12 +54,10 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Vitest checks shared components, translations for portfolio data, and project route resolution. Playwright starts Vite Preview to test the compiled app from `dist`. The browser suite checks user flows and direct visits to every public page in English, Japanese, and Indonesian at 320 and 1440 pixels. Playwright writes run results to `test-results/e2e`.
+Vitest checks shared components, translations, and project route resolution. Playwright uses Vite Preview for the production build and starts Vite in development mode for the language-switching test. The suite checks all public pages at 320 and 1440 pixels and writes results to `test-results/e2e`.
 
 On Linux, add `--with-deps` when installing Chromium if system libraries are missing.
 
 ## Deployment
 
-Import this repository into Vercel with the Vite preset and Node.js 22.x. The build writes a localized HTML entry for each public route and a `404.html` fallback to `dist`. Vercel serves the HTML entries at their clean URLs.
-
-Set `VITE_SITE_URL` to the production site's full URL to generate canonical links, language alternates, and the sitemap. On Vercel, the build uses `VERCEL_PROJECT_PRODUCTION_URL` when `VITE_SITE_URL` is unset. Keep public routes listed in `src/seo.ts` so their HTML entries are emitted during the build.
+See the [release guide](docs/release.md) for Vercel setup, preview and production checks, and rollback.
