@@ -1,4 +1,37 @@
 import { expect, test } from '@playwright/test'
+import { createServer } from 'vite'
+
+test.describe('development language switching', () => {
+  test.use({ hasTouch: true, viewport: { width: 320, height: 800 } })
+
+  test('opens both alternate languages from the English header', async ({
+    page,
+  }) => {
+    const server = await createServer({
+      server: { host: '127.0.0.1', port: 0 },
+    })
+    try {
+      await server.listen()
+      const home = server.resolvedUrls?.local[0]
+      if (!home) throw new Error('Vite did not provide a local development URL')
+
+      for (const [name, locale] of [
+        ['Bahasa Indonesia', 'id'],
+        ['日本語', 'ja'],
+      ]) {
+        await page.goto(home)
+        await page.getByRole('link', { name, exact: true }).tap()
+        await expect(page).toHaveURL(new URL(`/${locale}`, home).href)
+        await expect(page.locator('html')).toHaveAttribute('lang', locale)
+
+        await page.reload()
+        await expect(page.getByRole('link', { name: 'English' })).toBeVisible()
+      }
+    } finally {
+      await server.close()
+    }
+  })
+})
 
 test('switches to Indonesian while keeping a project, query, and section focus', async ({
   page,

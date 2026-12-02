@@ -1,12 +1,22 @@
 import type { Plugin } from 'vite'
-import { i18n, loadLocale } from '../src/i18n/index.ts'
+import { createI18n } from 'vue-i18n'
 import {
   defaultLocale,
   locales,
   localizedPath,
   type Locale,
 } from '../src/i18n/locales.ts'
+import en from '../src/i18n/messages/en.json' with { type: 'json' }
+import id from '../src/i18n/messages/id.json' with { type: 'json' }
+import ja from '../src/i18n/messages/ja.json' with { type: 'json' }
 import { pageMetadata, seoPages } from '../src/seo.ts'
+
+const i18n = createI18n({
+  legacy: false,
+  locale: defaultLocale,
+  fallbackLocale: defaultLocale,
+  messages: { en, ja, id } satisfies Record<Locale, typeof en>,
+})
 
 function escapeMarkup(value: string) {
   return value
@@ -50,13 +60,11 @@ export function seoBuild(siteOrigin: string): Plugin {
     apply: 'build',
     generateBundle: {
       order: 'post',
-      async handler(_options, bundle) {
+      handler(_options, bundle) {
         const index = bundle['index.html']
         if (index?.type !== 'asset' || typeof index.source !== 'string') {
           this.error('Vite did not emit index.html for portfolio metadata.')
         }
-
-        await Promise.all(locales.map(loadLocale))
 
         const template = index.source
         const sitemapUrls: string[] = []

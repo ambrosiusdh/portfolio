@@ -3,8 +3,8 @@ import { defaultLocale, type Locale } from './locales.ts'
 import en from './messages/en.json' with { type: 'json' }
 
 const localeLoaders = {
-  ja: () => import('./messages/ja.json', { with: { type: 'json' } }),
-  id: () => import('./messages/id.json', { with: { type: 'json' } }),
+  ja: () => import('./messages/ja.json'),
+  id: () => import('./messages/id.json'),
 } satisfies Record<
   Exclude<Locale, typeof defaultLocale>,
   () => Promise<{ default: typeof en }>
