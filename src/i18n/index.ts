@@ -1,11 +1,29 @@
 import { createI18n } from 'vue-i18n'
-import en from './messages/en.json'
-import ja from './messages/ja.json'
+import { defaultLocale, type Locale } from './locales.ts'
+import en from './messages/en.json' with { type: 'json' }
 
-export const i18n = createI18n<[typeof en], 'en' | 'ja', false>({
+const localeLoaders = {
+  ja: () => import('./messages/ja.json'),
+  id: () => import('./messages/id.json'),
+} satisfies Record<
+  Exclude<Locale, typeof defaultLocale>,
+  () => Promise<{ default: typeof en }>
+>
+
+const initialMessages: Partial<Record<Locale, typeof en>> = { en }
+
+export const i18n = createI18n({
   legacy: false,
   globalInjection: false,
-  locale: 'en',
-  fallbackLocale: 'en',
-  messages: { en, ja },
+  locale: defaultLocale,
+  fallbackLocale: defaultLocale,
+  messages: initialMessages,
 })
+
+export async function loadLocale(locale: Locale) {
+  if (locale === defaultLocale || i18n.global.availableLocales.includes(locale))
+    return
+
+  const { default: messages } = await localeLoaders[locale]()
+  i18n.global.setLocaleMessage(locale, messages)
+}

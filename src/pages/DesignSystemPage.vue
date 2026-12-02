@@ -31,7 +31,7 @@ const { t } = useI18n()
     </header>
 
     <section class="catalog-section" aria-labelledby="color">
-      <h2 id="color">{{ t('designSystem.sections.color') }}</h2>
+      <h2 id="color" tabindex="-1">{{ t('designSystem.sections.color') }}</h2>
       <ul class="palette" role="list">
         <li v-for="color in colors" :key="color" class="swatch">
           <span
@@ -48,7 +48,9 @@ const { t } = useI18n()
     </section>
 
     <section class="catalog-section" aria-labelledby="typography">
-      <h2 id="typography">{{ t('designSystem.sections.typography') }}</h2>
+      <h2 id="typography" tabindex="-1">
+        {{ t('designSystem.sections.typography') }}
+      </h2>
       <BaseCard>
         <dl class="type-samples">
           <div>
@@ -80,7 +82,9 @@ const { t } = useI18n()
     </section>
 
     <section class="catalog-section" aria-labelledby="spacing">
-      <h2 id="spacing">{{ t('designSystem.sections.spacing') }}</h2>
+      <h2 id="spacing" tabindex="-1">
+        {{ t('designSystem.sections.spacing') }}
+      </h2>
       <BaseCard>
         <ul class="space-samples" role="list">
           <li v-for="step in spacingSteps" :key="step">
@@ -96,7 +100,9 @@ const { t } = useI18n()
     </section>
 
     <section class="catalog-section" aria-labelledby="components">
-      <h2 id="components">{{ t('designSystem.sections.components') }}</h2>
+      <h2 id="components" tabindex="-1">
+        {{ t('designSystem.sections.components') }}
+      </h2>
       <div class="component-grid">
         <BaseCard class="button-card">
           <h3>{{ t('designSystem.buttons.title') }}</h3>

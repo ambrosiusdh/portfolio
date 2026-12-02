@@ -3,12 +3,15 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { professionalProfiles } from '../../src/data/contact'
 import { experience, skillGroups } from '../../src/data/portfolio'
 import { projectRouteName, projects } from '../../src/data/projects'
-import { i18n } from '../../src/i18n'
+import { i18n, loadLocale } from '../../src/i18n'
+import { locales } from '../../src/i18n/locales'
 import { router } from '../../src/router'
 
-test.each(['en', 'ja'] as const)(
+test.each(locales)(
   'has complete %s messages for the portfolio data',
-  (locale) => {
+  async (locale) => {
+    await loadLocale(locale)
+
     const projectFields = [
       'title',
       'category',
@@ -43,6 +46,7 @@ test.each(['en', 'ja'] as const)(
 test.each([
   { path: '/projects', locale: '' },
   { path: '/ja/projects', locale: 'ja' },
+  { path: '/id/projects', locale: 'id' },
 ])(
   'keeps the locale when resolving project links from $path',
   async ({ path, locale }) => {
@@ -66,10 +70,15 @@ test.each([
   },
 )
 
-test('keeps the Japanese locale on an unknown project URL', () => {
-  expect(router.resolve('/ja/projects/missing-project')).toMatchObject({
-    name: 'not-found',
-    params: { locale: 'ja' },
-    meta: { titleKey: 'notFound.title' },
-  })
-})
+test.each(['ja', 'id'])(
+  'keeps the %s locale on an unknown project URL',
+  (locale) => {
+    expect(router.resolve(`/${locale}/projects/missing-project`)).toMatchObject(
+      {
+        name: 'not-found',
+        params: { locale },
+        meta: { titleKey: 'notFound.title' },
+      },
+    )
+  },
+)

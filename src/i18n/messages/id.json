@@ -1,0 +1,159 @@
+{
+  "site": {
+    "name": "Portofolio",
+    "primaryNavigation": "Navigasi utama",
+    "languageNavigation": "Pilihan bahasa",
+    "skipToMain": "Langsung ke konten utama",
+    "backToTop": "Kembali ke atas"
+  },
+  "home": {
+    "role": "Pengembang Perangkat Lunak",
+    "description": "Saya mengembangkan layanan backend dengan Java dan Spring Boot. Pengalaman saya di perbankan dan e-commerce mencakup penerimaan nasabah, autentikasi, sistem pesan berbasis peristiwa, dan pengelolaan gudang.",
+    "projectsLink": "Lihat proyek",
+    "contactLink": "Hubungi saya",
+    "locationLabel": "Domisili",
+    "location": "Jakarta, Indonesia",
+    "relocationLabel": "Relokasi",
+    "relocation": "Terbuka untuk pindah ke Jepang",
+    "sectionNavigation": "Daftar isi halaman",
+    "skills": {
+      "title": "Keahlian teknis",
+      "groups": {
+        "backend": "Backend dan API",
+        "data": "Basis data dan cache",
+        "frontend": "Frontend",
+        "delivery": "Deployment, pengujian, dan pemantauan"
+      }
+    },
+    "experience": {
+      "title": "Pengalaman kerja",
+      "present": "Sekarang",
+      "periodSeparator": "–",
+      "roles": {
+        "banking": {
+          "title": "Pengembang Perangkat Lunak",
+          "highlights": {
+            "onboarding": "Memimpin perancangan dan implementasi pembukaan deposito berjangka secara digital bersama tim pengembang di Indonesia dan Singapura.",
+            "workerRecovery": "Menambahkan percobaan ulang otomatis dan pemulihan tugas pembukaan rekening yang terhenti pada kerangka kerja worker berbasis PostgreSQL."
+          }
+        },
+        "authentication": {
+          "title": "Pengembang Perangkat Lunak, Tim Autentikasi",
+          "highlights": {
+            "signingKeys": "Mengimplementasikan autentikasi JWT berbasis tenant dan mendistribusikan kunci verifikasi melalui JWKS untuk mendukung rotasi kunci penandatanganan.",
+            "messageIsolation": "Memisahkan pengiriman kata sandi sekali pakai yang harus segera diterima dari notifikasi umum pada platform pesan berbasis Kafka."
+          }
+        },
+        "warehouse": {
+          "title": "Pengembang Perangkat Lunak, Tim Pengelolaan Gudang",
+          "highlights": {
+            "modernization": "Memimpin modernisasi frontend sistem pengelolaan gudang dan merancang migrasi bertahap dari Vue 2 ke Vue 3.",
+            "migration": "Memigrasikan aplikasi produksi ke Vue 3, meningkatkan aplikasi JSP ke Spring Boot 3, dan membimbing pengembang frontend junior."
+          }
+        }
+      }
+    }
+  },
+  "projects": {
+    "title": "Proyek",
+    "description": "Studi kasus pengembangan perangkat lunak ritel dan frontend multibahasa.",
+    "back": "Semua proyek",
+    "technologies": "Teknologi",
+    "resources": "Informasi proyek",
+    "sourceCode": "Kode sumber",
+    "repositories": {
+      "backend": "Backend di GitHub",
+      "frontend": "Frontend di GitHub",
+      "portfolio": "Portofolio di GitHub"
+    },
+    "sections": {
+      "problem": "Masalah",
+      "contribution": "Kontribusi saya",
+      "decisions": "Keputusan teknis",
+      "outcome": "Hasil"
+    },
+    "items": {
+      "bloom-app": {
+        "title": "Bloom App",
+        "category": "Perangkat lunak ritel",
+        "summary": "Sistem kasir dan pengelolaan persediaan untuk toko ritel yang dikelola keluarga.",
+        "problem": "Staf toko perlu mencatat penjualan, memeriksa stok, dan menelusuri perubahan persediaan saat jumlah barang tidak sesuai dengan catatan.",
+        "contribution": "Saya membuat antarmuka kasir dengan React serta backend dengan Spring Boot untuk penjualan, pelacakan stok, dan pelaporan. Saya juga membuat riwayat perubahan stok yang mencatat jumlah, jenis perubahan, referensi transaksi, dan waktu kejadian.",
+        "decisions": "Saya memusatkan pembaruan stok dalam satu layanan persediaan dan memproses penjualan dalam transaksi basis data. Penguncian baris di PostgreSQL membuat pembaruan pada catatan stok yang sama berjalan bergantian, sehingga satu penjualan tidak menimpa perubahan stok dari penjualan lain.",
+        "outcome": "Toko yang dikelola keluarga menggunakan Bloom App untuk transaksi harian, pelacakan stok, dan pelaporan. Staf dapat menggunakan riwayat perubahan stok untuk mencari penyebab selisih persediaan."
+      },
+      "portfolio": {
+        "title": "Portofolio Multibahasa",
+        "category": "Pengembangan frontend",
+        "summary": "Portofolio pengembang perangkat lunak dalam bahasa Inggris, Jepang, dan Indonesia, dengan tautan yang dapat dibagikan dan pemeriksaan otomatis.",
+        "problem": "Saya membutuhkan portofolio yang bisa dibaca dan dibagikan oleh perekrut dalam bahasa pilihan mereka. Saat dibagikan, tautan perlu tetap mengarah ke bahasa dan bagian halaman yang sedang dibaca.",
+        "contribution": "Saya membangun situs dengan Vue dan TypeScript, membuat tata letak responsif serta komponen yang dapat dipakai ulang, dan menyiapkan alur verifikasi untuk build produksi.",
+        "decisions": "Bahasa ditentukan oleh URL. Halaman berbahasa Jepang berada di /ja dan halaman berbahasa Indonesia di /id. Semua bahasa memakai komponen Vue dan struktur terjemahan yang sama. Playwright menguji hasil build melalui Vite Preview.",
+        "outcome": "Pengunjung bisa membuka halaman secara langsung atau mengganti bahasa sambil tetap berada di bagian yang sama. Untuk pull request ke main, GitHub Actions memeriksa format, lint, dan tipe, menjalankan pengujian unit dan browser, serta membuat build produksi."
+      }
+    }
+  },
+  "contact": {
+    "title": "Kontak",
+    "description": "Saya terbuka untuk peluang kerja di bidang pengembangan perangkat lunak di Jepang.",
+    "profilesTitle": "Profil profesional",
+    "profiles": {
+      "linkedin": "Hubungi saya melalui LinkedIn",
+      "github": "Lihat profil GitHub saya"
+    },
+    "resumeTitle": "CV",
+    "resumeDescription": "PDF berbahasa Inggris yang merangkum pengalaman kerja, keahlian teknis, dan proyek pilihan saya.",
+    "resumeDownload": "Unduh CV (PDF)"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "description": "Halaman mungkin telah dipindahkan atau alamatnya keliru.",
+    "homeLink": "Kembali ke portofolio"
+  },
+  "designSystem": {
+    "title": "Sistem desain",
+    "description": "Palet warna, tipografi, jarak, dan komponen yang digunakan di portofolio ini.",
+    "sectionNavigation": "Daftar isi halaman",
+    "sections": {
+      "color": "Warna",
+      "typography": "Tipografi",
+      "spacing": "Jarak",
+      "components": "Komponen"
+    },
+    "colors": {
+      "canvas": "Latar halaman",
+      "surface": "Latar elemen",
+      "text": "Teks",
+      "muted": "Teks sekunder",
+      "border": "Garis tepi",
+      "accent": "Aksen"
+    },
+    "type": {
+      "display": "Judul utama",
+      "heading": "Judul bagian",
+      "body": "Isi teks",
+      "monospace": "Monospace",
+      "headingExample": "Proyek pengembangan",
+      "bodyExample": "Jelaskan masalahnya, keputusan yang diambil, dan hasilnya."
+    },
+    "buttons": {
+      "title": "Tombol",
+      "description": "Gunakan tombol utama untuk tindakan utama dan tombol sekunder untuk tindakan pendukung.",
+      "show": "Tampilkan contoh",
+      "reset": "Atur ulang",
+      "unavailable": "Tidak tersedia",
+      "shown": "Contoh ditampilkan.",
+      "empty": "Belum ada contoh yang dipilih."
+    },
+    "cards": {
+      "title": "Kartu",
+      "description": "Kelompokkan konten yang berkaitan dalam kartu dengan jarak dalam yang konsisten.",
+      "example": "Konten terkait"
+    },
+    "tags": {
+      "title": "Label",
+      "description": "Gunakan label untuk menandai kategori atau menonjolkan informasi singkat.",
+      "featured": "Unggulan"
+    }
+  }
+}

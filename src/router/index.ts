@@ -4,14 +4,18 @@ import {
   type RouteLocationNormalized,
 } from 'vue-router'
 import { projectRouteName, projects } from '../data/projects'
-import { i18n } from '../i18n'
+import { i18n, loadLocale } from '../i18n'
+import { localeFromRouteParam, localePrefix, locales } from '../i18n/locales'
 import PortfolioPage from '../pages/PortfolioPage.vue'
+import { pageMetadata } from '../seo'
+
+const localizedPrefixes = locales.map(localePrefix).filter(Boolean).join('|')
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/:locale(ja)?',
+      path: `/:locale(${localizedPrefixes})?`,
       children: [
         { path: '', name: 'home', component: PortfolioPage },
         {
@@ -60,31 +64,52 @@ export const router = createRouter({
     }
 
     const target = document.getElementById(to.hash.slice(1))
-    return target ? { el: target } : { top: 0, left: 0 }
+    if (!target) return { top: 0, left: 0 }
+    return {
+      el: target,
+      top: Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0,
+    }
   },
 })
 
-function updateDocumentLanguage({
+function updateDocument({
+  name,
   params,
-  meta,
-}: Pick<RouteLocationNormalized, 'params' | 'meta'>) {
+}: Pick<RouteLocationNormalized, 'name' | 'params'>) {
   const { locale, t } = i18n.global
-  const prefix = params.locale
-  locale.value =
-    typeof prefix === 'string' && prefix.toLowerCase() === 'ja' ? 'ja' : 'en'
+  locale.value = localeFromRouteParam(params.locale)
 
   document.documentElement.lang = locale.value
-  const siteName = t('site.name')
-  document.title =
-    typeof meta.titleKey === 'string'
-      ? `${t(meta.titleKey)} | ${siteName}`
-      : siteName
+  const { title, tags } = pageMetadata(
+    name,
+    locale.value,
+    t,
+    import.meta.env.VITE_SITE_URL,
+  )
+  document.title = title
+  document.head
+    .querySelectorAll('[data-page-metadata]')
+    .forEach((tag) => tag.remove())
+
+  for (const { element, attributes } of tags) {
+    const tag = document.createElement(element)
+    tag.setAttribute('data-page-metadata', '')
+    for (const [key, value] of Object.entries(attributes))
+      tag.setAttribute(key, value)
+    document.head.append(tag)
+  }
 }
 
-updateDocumentLanguage(router.resolve(router.options.history.location))
+export async function prepareInitialDocument() {
+  const { name, params } = router.resolve(router.options.history.location)
+  await loadLocale(localeFromRouteParam(params.locale))
+  updateDocument({ name: name ?? undefined, params })
+}
+
+router.beforeEach(async ({ params }) => {
+  await loadLocale(localeFromRouteParam(params.locale))
+})
 
 router.afterEach((to, _from, failure) => {
-  if (!failure) {
-    updateDocumentLanguage(to)
-  }
+  if (!failure) updateDocument(to)
 })
