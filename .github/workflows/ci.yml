@@ -12,8 +12,6 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    env:
-      VITE_SITE_URL: https://portfolio.example
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -28,3 +26,5 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          VITE_SITE_URL: https://ambrosiusdh.vercel.app

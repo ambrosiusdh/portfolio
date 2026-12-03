@@ -42,7 +42,7 @@ The language is part of the URL, so a translated link can be shared or refreshed
 
 ## Verification
 
-To run the sitemap and canonical URL checks locally, set `VITE_SITE_URL` to `https://portfolio.example` in the same terminal before building and testing. In Bash, run `export VITE_SITE_URL=https://portfolio.example`. In PowerShell, run `$env:VITE_SITE_URL = 'https://portfolio.example'`. GitHub Actions already sets this test value.
+Production builds default to `https://ambrosiusdh.vercel.app`. To enable the sitemap and canonical URL checks locally, set `VITE_SITE_URL` to that same URL before running Playwright. In Bash, run `export VITE_SITE_URL=https://ambrosiusdh.vercel.app`. In PowerShell, run `$env:VITE_SITE_URL = 'https://ambrosiusdh.vercel.app'`. GitHub Actions tests the default build against this URL.
 
 ```sh
 npm run format:check

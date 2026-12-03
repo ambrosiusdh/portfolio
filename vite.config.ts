@@ -5,9 +5,9 @@ import { seoBuild } from './scripts/seo-build.ts'
 
 export default defineConfig(({ mode }) => {
   const configuredUrl = loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL
-  const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
   const siteUrl =
-    configuredUrl || (productionHost ? `https://${productionHost}` : '')
+    configuredUrl ||
+    (mode === 'production' ? 'https://ambrosiusdh.vercel.app' : '')
   const siteOrigin = siteUrl ? new URL(siteUrl).origin : ''
   if (siteOrigin && !/^https?:\/\//.test(siteOrigin)) {
     throw new Error('VITE_SITE_URL must be an HTTP or HTTPS URL.')
