@@ -20,7 +20,6 @@ test('loads the production home page at a mobile viewport', async ({
   await expect(
     page.getByRole('main').getByText(/7\+ years across banking and e-commerce/),
   ).toBeVisible()
-  await expect(page.locator('.outcome-card')).toBeInViewport({ ratio: 1 })
   await expect(
     page.getByRole('link', { name: 'OCBC · Time Deposit onboarding' }),
   ).toBeInViewport({ ratio: 1 })

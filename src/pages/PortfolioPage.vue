@@ -33,39 +33,22 @@ function formatMonth(month: string) {
 
 <template>
   <div class="portfolio-home">
-    <section class="introduction" aria-labelledby="profile-role">
-      <div class="intro-copy">
-        <p class="profile-name" lang="id">{{ profileName }}</p>
-        <h1 id="profile-role">{{ t('home.role') }}</h1>
-        <p class="profile-stack" lang="en">{{ backendStack }}</p>
-        <p class="profile-description">{{ t('home.description') }}</p>
-        <p class="profile-location">
-          {{ t('home.location') }} · {{ t('home.relocation') }}
-        </p>
-        <div class="home-links">
-          <RouterLink class="action-link action-link--primary" :to="bloomRoute">
-            {{ t('projects.items.bloom-app.title') }}
-          </RouterLink>
-          <ResumeDownload class="action-link">
-            {{ t('home.resumeLink') }}
-          </ResumeDownload>
-        </div>
+    <section aria-labelledby="profile-role">
+      <p class="profile-name" lang="id">{{ profileName }}</p>
+      <h1 id="profile-role">{{ t('home.role') }}</h1>
+      <p class="profile-stack" lang="en">{{ backendStack }}</p>
+      <p class="profile-description">{{ t('home.description') }}</p>
+      <p class="profile-location">
+        {{ t('home.location') }} · {{ t('home.relocation') }}
+      </p>
+      <div class="home-links">
+        <RouterLink class="action-link action-link--primary" :to="bloomRoute">
+          {{ t('projects.items.bloom-app.title') }}
+        </RouterLink>
+        <ResumeDownload class="action-link">
+          {{ t('home.resumeLink') }}
+        </ResumeDownload>
       </div>
-
-      <aside class="outcome-card" aria-labelledby="premium-outcome">
-        <h2 id="premium-outcome">
-          <a href="#experience-banking">{{ t('home.outcome.title') }}</a>
-        </h2>
-        <div class="outcome-claim">
-          <p class="outcome-value">
-            <span class="outcome-qualifier">{{
-              t('home.outcome.qualifier')
-            }}</span>
-            {{ t('home.outcome.value') }}
-          </p>
-          <p>{{ t('home.outcome.description') }}</p>
-        </div>
-      </aside>
     </section>
 
     <section class="selected-work" aria-labelledby="selected-work">
@@ -191,22 +174,12 @@ function formatMonth(month: string) {
   gap: clamp(2rem, 5vw, 4rem);
 }
 
-.introduction {
-  display: grid;
-  align-items: center;
-  gap: var(--space-6);
-}
-
 h1,
 h2,
 h3,
 h4,
 p {
   margin: 0;
-}
-
-.intro-copy {
-  min-inline-size: 0;
 }
 
 .profile-name,
@@ -236,7 +209,7 @@ h1:lang(ja) {
 }
 
 .profile-description {
-  max-inline-size: 52ch;
+  max-inline-size: 60ch;
   margin-block-start: var(--space-4);
   font-size: var(--text-lead);
 }
@@ -260,49 +233,6 @@ h1:lang(ja) {
   margin-block-start: var(--space-5);
 }
 
-.outcome-card {
-  padding: clamp(1.25rem, 4vw, 2.5rem);
-  border: 1px solid var(--color-divider);
-  border-block-start: 3px solid var(--color-accent);
-  border-radius: var(--radius-card);
-  background: var(--color-tint);
-}
-
-.outcome-card h2 {
-  font-size: var(--text-small);
-  font-weight: 700;
-}
-
-.outcome-card h2 a {
-  display: inline-flex;
-  min-block-size: 1.5rem;
-  align-items: center;
-}
-
-.outcome-claim {
-  display: grid;
-  gap: var(--space-2);
-  margin-block-start: var(--space-2);
-}
-
-.outcome-value {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-2);
-  color: var(--color-accent);
-  font-size: clamp(3rem, 9vw, 5.25rem);
-  font-weight: 750;
-  line-height: 1;
-  letter-spacing: -0.055em;
-}
-
-.outcome-qualifier {
-  font-size: var(--text-small);
-  line-height: var(--line-body);
-  letter-spacing: normal;
-}
-
 .featured-project > a,
 .section-links a {
   display: inline-flex;
@@ -314,6 +244,10 @@ h1:lang(ja) {
 .home-section {
   padding-block-start: var(--space-5);
   border-block-start: 1px solid var(--color-divider);
+}
+
+.selected-work {
+  margin-block-start: calc(-1 * clamp(var(--space-3), 2vw, var(--space-5)));
 }
 
 .selected-work > h2,
@@ -423,10 +357,6 @@ h4 {
 }
 
 @media (width < 56rem) {
-  .introduction {
-    gap: var(--space-3);
-  }
-
   h1 {
     margin-block-end: var(--space-2);
     font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
@@ -452,23 +382,7 @@ h4 {
     font-size: var(--text-small);
   }
 
-  .outcome-card {
-    padding: var(--space-3);
-  }
-
-  .outcome-claim {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: var(--space-3);
-  }
-
-  .outcome-value {
-    flex-direction: column;
-    font-size: 2.5rem;
-  }
-
   .selected-work {
-    margin-block-start: calc(-1 * var(--space-3));
     padding-block-start: var(--space-3);
   }
 
@@ -508,13 +422,6 @@ h4 {
   .experience-period {
     grid-column: 1;
     grid-row: 1;
-  }
-}
-
-@media (min-width: 56rem) {
-  .introduction {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
-    gap: var(--space-7);
   }
 }
 </style>
