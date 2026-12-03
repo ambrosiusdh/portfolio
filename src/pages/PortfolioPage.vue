@@ -11,7 +11,7 @@ import {
   profileName,
   skillGroups,
 } from '../data/portfolio'
-import { bloomProject, projectRouteName } from '../data/projects'
+import { bloomProject, projectRouteName, projects } from '../data/projects'
 
 const { t, locale } = useI18n()
 const bloomRoute = { name: projectRouteName(bloomProject.slug) }
@@ -138,18 +138,32 @@ function formatMonth(month: string) {
 
     <section class="home-section" aria-labelledby="bloom">
       <h2 id="bloom" tabindex="-1">{{ t('home.projectSection') }}</h2>
-      <BaseCard class="featured-project">
-        <h3>
-          <RouterLink :to="bloomRoute">{{
-            t('projects.items.bloom-app.title')
-          }}</RouterLink>
-        </h3>
-        <p>{{ t('projects.items.bloom-app.summary') }}</p>
-        <p>{{ t('projects.items.bloom-app.backendSummary') }}</p>
-        <a :href="bloomProject.repositories[0].url">{{
-          t('projects.repositories.backend')
-        }}</a>
-      </BaseCard>
+      <div class="featured-projects">
+        <BaseCard
+          v-for="project in projects"
+          :key="project.slug"
+          class="featured-project"
+        >
+          <h3>
+            <RouterLink :to="{ name: projectRouteName(project.slug) }">
+              {{ t(`projects.items.${project.slug}.title`) }}
+            </RouterLink>
+          </h3>
+          <p>{{ t(`projects.items.${project.slug}.summary`) }}</p>
+          <p v-if="project.slug === 'bloom-app'">
+            {{ t('projects.items.bloom-app.backendSummary') }}
+          </p>
+          <div class="project-links">
+            <a
+              v-for="repository in project.repositories"
+              :key="repository.url"
+              :href="repository.url"
+            >
+              {{ t(`projects.repositories.${repository.label}`) }}
+            </a>
+          </div>
+        </BaseCard>
+      </div>
     </section>
 
     <section class="home-section" aria-labelledby="skills">
@@ -233,7 +247,7 @@ h1:lang(ja) {
   margin-block-start: var(--space-5);
 }
 
-.featured-project > a,
+.project-links a,
 .section-links a {
   display: inline-flex;
   min-block-size: var(--size-control);
@@ -277,6 +291,7 @@ h4 {
   list-style: none;
 }
 
+.featured-projects,
 .proof-grid,
 .skill-grid {
   display: grid;
@@ -345,8 +360,11 @@ h4 {
   margin-block-start: var(--space-5);
 }
 
-.featured-project {
-  padding: var(--space-5);
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  margin-block-start: var(--space-2);
 }
 
 .skill-tags {
@@ -405,7 +423,41 @@ h4 {
   }
 }
 
+@media (width < 25rem) {
+  .portfolio-home {
+    gap: var(--space-5);
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 0.75rem + 5vw, 2rem);
+  }
+
+  .home-links {
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+  }
+
+  .home-links .action-link {
+    min-inline-size: 0;
+    padding-inline: var(--space-1);
+    overflow-wrap: anywhere;
+  }
+
+  .selected-work > h2 {
+    font-size: clamp(1.25rem, 6vw, 1.5rem);
+  }
+
+  .proof-grid li {
+    padding-block: var(--space-2);
+  }
+
+  .proof-grid p {
+    line-height: 1.5;
+  }
+}
+
 @media (min-width: 42rem) {
+  .featured-projects,
   .proof-grid,
   .skill-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -23,6 +23,9 @@ test('loads the production home page at a mobile viewport', async ({
   await expect(
     page.getByRole('link', { name: 'OCBC · Time Deposit onboarding' }),
   ).toBeInViewport({ ratio: 1 })
+  await expect(
+    page.getByRole('link', { name: 'Blibli · Authentication and messaging' }),
+  ).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole('banner')).toBeVisible()
   await expect(page.getByRole('contentinfo')).toBeVisible()
   await expect(
@@ -54,6 +57,20 @@ test('keeps the homepage section and localizes the career timeline when switchin
 
   await sectionLinks.getByRole('link', { name: 'Work experience' }).click()
   await expect(page).toHaveURL('/#experience')
+  const experienceClearsHeader = () =>
+    page.evaluate(() => {
+      const header = document.querySelector('header')?.getBoundingClientRect()
+      const heading = document
+        .getElementById('experience')
+        ?.getBoundingClientRect()
+      return (
+        window.scrollY > 0 &&
+        header?.top === 0 &&
+        (heading?.top ?? -1) >= header.bottom
+      )
+    })
+  await expect.poll(experienceClearsHeader).toBe(true)
+
   const experience = page.getByRole('region', { name: 'Work experience' })
   await expect(experience.getByRole('heading', { level: 3 })).toHaveText([
     'OCBC Indonesia',
@@ -76,6 +93,7 @@ test('keeps the homepage section and localizes the career timeline when switchin
   await page.getByRole('link', { name: '日本語' }).click()
   await expect(page).toHaveURL('/ja#experience')
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja')
+  await expect.poll(experienceClearsHeader).toBe(true)
   await expect(
     page.getByRole('heading', { name: '職務経歴', level: 2 }),
   ).toBeInViewport()
@@ -136,8 +154,10 @@ test('supports keyboard navigation and restores the previous scroll position', a
     .poll(() => page.evaluate(() => window.scrollY))
     .toBe(previousScroll)
 
+  const banner = page.getByRole('banner')
+  await expect.poll(async () => (await banner.boundingBox())?.y).toBe(0)
   await page.getByRole('link', { name: 'Back to top' }).click()
-  await expect(page.getByRole('banner')).toBeFocused()
+  await expect(banner).toBeFocused()
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
 })
 

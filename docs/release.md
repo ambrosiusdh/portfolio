@@ -10,10 +10,9 @@
 
 ## Set the public site URL
 
-- To launch on the assigned `vercel.app` domain, enable access to system environment variables in the project settings. The build uses `VERCEL_PROJECT_PRODUCTION_URL` when `VITE_SITE_URL` is unset. That fallback also points to production when Vercel builds a preview. [Vercel system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_project_production_url)
-- To use a specific custom domain, attach it to the project and set `VITE_SITE_URL` to the preferred HTTPS origin in the Production and Preview environments. Use the same production origin for both builds.
+Production and preview builds default to `https://ambrosiusdh.vercel.app`. If the public domain changes, attach the new domain to the Vercel project and set `VITE_SITE_URL` to its HTTPS origin in both the Production and Preview environments.
 
-The build uses this origin for canonical URLs, language alternate links, and `sitemap.xml`. If neither variable is available, the pages still build with localized titles and descriptions. The absolute URL metadata and sitemap require the origin. Changing it requires a new deployment because the URLs are written during the build. [Vercel environment variables](https://vercel.com/docs/environment-variables)
+The build writes this origin into canonical URLs, language alternate links, and `sitemap.xml`. Changes take effect on the next deployment. [Vercel environment variables](https://vercel.com/docs/environment-variables)
 
 ## Verify the release
 

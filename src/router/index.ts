@@ -64,10 +64,15 @@ export const router = createRouter({
     }
 
     const target = document.getElementById(to.hash.slice(1))
-    if (!target) return { top: 0, left: 0 }
+    if (!target || target.id === 'site-header') return { top: 0, left: 0 }
+
+    const headerHeight =
+      document.getElementById('site-header')?.offsetHeight ?? 0
+    const targetMargin =
+      Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0
     return {
       el: target,
-      top: Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0,
+      top: headerHeight + targetMargin,
     }
   },
 })

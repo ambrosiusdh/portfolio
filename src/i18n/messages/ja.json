@@ -79,8 +79,8 @@
     "resources": "プロジェクト情報",
     "repositories": {
       "backend": "バックエンドのGitHubリポジトリ",
-      "frontend": "フロントエンドのGitHubリポジトリ",
-      "portfolio": "ポートフォリオのGitHubリポジトリ"
+      "frontend": "Bloom UIのGitHubリポジトリ",
+      "portfolio": "ポートフォリオUIのGitHubリポジトリ"
     },
     "sections": {
       "problem": "課題",

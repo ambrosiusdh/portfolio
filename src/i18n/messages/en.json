@@ -57,7 +57,7 @@
       }
     },
     "resumeLink": "English résumé (PDF)",
-    "projectSection": "Featured project",
+    "projectSection": "Featured projects",
     "spokenLanguages": "Languages · Indonesian (native), English (professional working), Japanese (basic conversational)",
     "proof": {
       "title": "Selected backend work",
@@ -79,8 +79,8 @@
     "resources": "Project resources",
     "repositories": {
       "backend": "Backend on GitHub",
-      "frontend": "Frontend on GitHub",
-      "portfolio": "Portfolio on GitHub"
+      "frontend": "Bloom UI on GitHub",
+      "portfolio": "Portfolio UI on GitHub"
     },
     "sections": {
       "problem": "Problem",
