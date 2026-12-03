@@ -7,13 +7,9 @@
     "backToTop": "Back to top"
   },
   "home": {
-    "role": "Software Development Engineer",
-    "description": "I build backend services with Java and Spring Boot. My work in banking and e-commerce has covered customer onboarding, authentication, event-driven messaging, and warehouse systems.",
-    "projectsLink": "Explore projects",
-    "contactLink": "Get in touch",
-    "locationLabel": "Based in",
+    "role": "Backend Software Engineer",
+    "description": "7+ years in banking and e-commerce, building backend services for digital onboarding, authentication, and event-driven messaging.",
     "location": "Jakarta, Indonesia",
-    "relocationLabel": "Relocation",
     "relocation": "Open to relocating to Japan",
     "sectionNavigation": "On this page",
     "skills": {
@@ -31,26 +27,51 @@
       "periodSeparator": "–",
       "roles": {
         "banking": {
-          "title": "Software Development Engineer",
+          "title": "Software Engineer",
           "highlights": {
-            "onboarding": "Led the design and implementation of digital time deposit onboarding with engineering teams in Indonesia and Singapore.",
-            "workerRecovery": "Extended a PostgreSQL-backed worker framework with automatic retries and recovery for stalled onboarding tasks."
+            "onboarding": "Led the design and implementation of digital time deposit onboarding with teams in Indonesia and Singapore. The workflow supports multi-account funding with balance validation, conditional fund sweeps, and asynchronous deposit placement.",
+            "premiumOnboarding": "Delivered digital onboarding for existing customers upgrading to premium banking, contributing to an estimated 80% reduction in onboarding time.",
+            "workerRecovery": "Extended a PostgreSQL-backed worker framework that uses row-level locks to claim jobs. Added configurable retries and timeout-based recovery for stalled tasks.",
+            "reactivePerformance": "Restructured onboarding initialization with Project Reactor to run inquiries and database operations concurrently. API response times went from 1–3 seconds to 300–1,000 milliseconds in repeated Postman tests."
           }
         },
         "authentication": {
           "title": "Software Development Engineer, Authentication Squad",
           "highlights": {
-            "signingKeys": "Implemented tenant-based JWT authentication and distributed verification keys through JWKS to support signing-key rotation.",
-            "messageIsolation": "Separated time-sensitive one-time passwords from general notifications in a Kafka messaging platform."
+            "signingKeys": "Implemented centralized, tenant-based JWT authentication for Blibli and Tiket. Automated public-key distribution through JWKS so consuming services could handle key rotation without manual configuration updates.",
+            "messageIsolation": "Separated time-sensitive one-time passwords from general Kafka notifications with dedicated consumer groups and separate Kubernetes deployments.",
+            "productionIncident": "Used Datadog and Kibana to diagnose and fix overlapping Kafka consumers that caused duplicate emails after a deployment."
           }
         },
         "warehouse": {
           "title": "Software Development Engineer, Warehouse Squad",
           "highlights": {
-            "modernization": "Led the frontend modernization of the warehouse management system and designed a gradual migration from Vue 2 to Vue 3.",
-            "migration": "Migrated production applications to Vue 3, upgraded a JSP application to Spring Boot 3, and mentored junior frontend engineers."
+            "modernization": "Led the frontend modernization of the warehouse management system and designed a hybrid Vue 2 and Vue 3 architecture for a gradual migration.",
+            "migration": "Migrated two production applications to Vue 3 and upgraded a JSP application from Spring Boot 2 to Spring Boot 3.",
+            "teamLeadership": "Led a three-person frontend team, made architecture decisions, reviewed pull requests, and mentored two junior developers."
           }
         }
+      }
+    },
+    "bloomLink": "View Bloom App case study",
+    "projectSection": "Featured project",
+    "spokenLanguages": "Languages · Indonesian (native), English (professional working), Japanese (basic conversational)",
+    "outcome": {
+      "title": "OCBC Indonesia · Premium banking",
+      "value": "80%",
+      "description": "Reduction in onboarding time for existing customers upgrading to premium banking.",
+      "link": "View OCBC experience",
+      "qualifier": "estimated"
+    },
+    "proof": {
+      "title": "Selected backend work",
+      "banking": {
+        "title": "OCBC · Time Deposit onboarding",
+        "description": "Led design and implementation of multi-account funding with engineering teams in Indonesia and Singapore."
+      },
+      "authentication": {
+        "title": "Blibli · Authentication and messaging",
+        "description": "Implemented tenant-based JWT authentication with JWKS and isolated time-sensitive OTP traffic in Kafka."
       }
     }
   },
@@ -60,7 +81,6 @@
     "back": "All projects",
     "technologies": "Technologies",
     "resources": "Project resources",
-    "sourceCode": "Source code",
     "repositories": {
       "backend": "Backend on GitHub",
       "frontend": "Frontend on GitHub",
@@ -76,11 +96,30 @@
       "bloom-app": {
         "title": "Bloom App",
         "category": "Retail software",
-        "summary": "A point-of-sale and inventory system for family-run retail stores.",
+        "summary": "A point-of-sale and inventory system used daily by family-run retail stores.",
         "problem": "Staff needed to record sales, see what was in stock, and trace inventory changes when quantities did not match.",
         "contribution": "I built a React cashier interface and a Spring Boot backend for sales, stock tracking, and reporting. I also implemented an inventory movement history with quantities, movement types, transaction references, and timestamps.",
-        "decisions": "I centralized stock changes in an inventory service and made sales processing transactional. PostgreSQL row locks serialize concurrent updates to the same stock record so one sale cannot overwrite another sale's inventory change.",
-        "outcome": "Family-run stores use Bloom App for daily sales, stock tracking, and reporting. The movement history gives staff a record they can use to investigate stock discrepancies."
+        "decisions": "Checkout uses one Spring transaction for the sale and inventory writes. The inventory service records a stock movement and an audit entry alongside the quantity update.",
+        "outcome": "Family-run stores use Bloom App for daily sales, stock tracking, and reporting. The movement history gives staff a record they can use to investigate stock discrepancies.",
+        "backendSummary": "I built transactional sales processing in Java and Spring Boot, with PostgreSQL stock updates and an inventory audit trail.",
+        "checkout": {
+          "title": "Checkout transaction",
+          "validate": "Validate stock",
+          "save": "Save sale",
+          "update": "Deduct stock and record movements",
+          "commit": "Commit checkout",
+          "failure": "If a stock update is rejected, roll back the sale and inventory writes.",
+          "checkoutSource": "View checkout code",
+          "auditTitle": "Tracing inventory movements",
+          "auditDescription": "Staff can use the sale reference to trace a stock discrepancy back to the corresponding sale.",
+          "example": "Illustrative inventory record",
+          "sku": "SKU",
+          "movement": "Movement",
+          "stock": "Stock before → after",
+          "reference": "Sale reference",
+          "auditSource": "View stock movement code",
+          "recordedAt": "Recorded at"
+        }
       },
       "portfolio": {
         "title": "Multilingual Portfolio",
@@ -95,7 +134,7 @@
   },
   "contact": {
     "title": "Contact",
-    "description": "I’m open to software engineering opportunities in Japan.",
+    "description": "I’m open to backend software engineering opportunities in Japan.",
     "profilesTitle": "Professional profiles",
     "profiles": {
       "linkedin": "Message me on LinkedIn",
@@ -103,7 +142,7 @@
     },
     "resumeTitle": "Résumé",
     "resumeDescription": "An English PDF covering my work experience, technical skills, and selected project work.",
-    "resumeDownload": "Download résumé (PDF)"
+    "resumeDownload": "Download résumé (English PDF)"
   },
   "notFound": {
     "title": "Page not found",

@@ -7,7 +7,14 @@ test('opens the contact page and downloads the résumé as a PDF', async ({
   request,
 }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Get in touch' }).click()
+  const homeResume = page
+    .getByRole('main')
+    .getByRole('link', { name: 'Download résumé (English PDF)' })
+  const homeResumePath = await homeResume.getAttribute('href')
+  await page
+    .getByRole('navigation', { name: 'Primary' })
+    .getByRole('link', { name: 'Contact' })
+    .click()
   await expect(page).toHaveURL('/contact')
   await expect(page).toHaveTitle('Contact | Portfolio')
   await expect(
@@ -28,8 +35,11 @@ test('opens the contact page and downloads the résumé as a PDF', async ({
     main.getByRole('link', { name: 'View my GitHub profile' }),
   ).toHaveAttribute('href', 'https://github.com/ambrosiusdh')
 
-  const resume = main.getByRole('link', { name: 'Download résumé (PDF)' })
+  const resume = main.getByRole('link', {
+    name: 'Download résumé (English PDF)',
+  })
   const assetPath = await resume.getAttribute('href')
+  expect(assetPath).toBe(homeResumePath)
   expect(assetPath).toMatch(/\.pdf$/)
   const response = await request.get(assetPath ?? '')
   expect(response.ok()).toBe(true)
@@ -57,7 +67,7 @@ test('keeps the résumé section and download when switching contact languages',
     page.getByRole('heading', { name: '英文履歴書' }),
   ).toBeInViewport()
 
-  const japaneseDownload = page.getByRole('link', {
+  const japaneseDownload = page.getByRole('main').getByRole('link', {
     name: '英文履歴書をダウンロード（PDF）',
   })
   await expect(japaneseDownload).toHaveAttribute('hreflang', 'en')
@@ -66,6 +76,8 @@ test('keeps the résumé section and download when switching contact languages',
   await page.getByRole('link', { name: 'English' }).click()
   await expect(page).toHaveURL('/contact#resume')
   await expect(
-    page.getByRole('link', { name: 'Download résumé (PDF)' }),
+    page
+      .getByRole('main')
+      .getByRole('link', { name: 'Download résumé (English PDF)' }),
   ).toHaveAttribute('href', assetPath ?? '')
 })

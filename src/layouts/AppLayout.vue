@@ -9,6 +9,8 @@ import {
 } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
+import ResumeDownload from '../components/portfolio/ResumeDownload.vue'
+import { professionalProfiles } from '../data/contact'
 import { languages, localePrefix, locales } from '../i18n/locales'
 
 const route = useRoute()
@@ -17,16 +19,14 @@ const { t, locale } = useI18n()
 const mainContent = useTemplateRef<HTMLElement>('mainContent')
 const fragment = ref(window.location.hash)
 const languageLinks = computed(() =>
-  locales
-    .filter((language) => language !== locale.value)
-    .map((language) => {
-      const prefix = localePrefix(language)
-      const to =
-        !route.name || route.name === 'not-found'
-          ? { name: 'home', params: { locale: prefix } }
-          : `${router.resolve({ name: route.name, params: { ...route.params, locale: prefix }, query: route.query }).fullPath}${fragment.value}`
-      return { language, label: languages[language].label, to }
-    }),
+  locales.map((language) => {
+    const prefix = localePrefix(language)
+    const to =
+      !route.name || route.name === 'not-found'
+        ? { name: 'home', params: { locale: prefix } }
+        : `${router.resolve({ name: route.name, params: { ...route.params, locale: prefix }, query: route.query }).fullPath}${fragment.value}`
+    return { language, ...languages[language], to }
+  }),
 )
 
 function updateFragment() {
@@ -77,8 +77,15 @@ watch(
             :to="link.to"
             :lang="link.language"
             :hreflang="link.language"
+            :aria-label="
+              link.shortLabel === link.label
+                ? link.label
+                : `${link.shortLabel} · ${link.label}`
+            "
+            :aria-current="link.language === locale ? 'page' : undefined"
+            translate="no"
           >
-            {{ link.label }}
+            {{ link.shortLabel }}
           </RouterLink>
         </div>
         <div class="site-nav-links">
@@ -116,6 +123,17 @@ watch(
 
     <footer>
       <div class="site-container footer-content">
+        <div class="footer-links">
+          <ResumeDownload class="footer-link" />
+          <a
+            v-for="profile in professionalProfiles"
+            :key="profile.id"
+            class="footer-link"
+            :href="profile.url"
+          >
+            {{ profile.label }}
+          </a>
+        </div>
         <a class="footer-link" href="#site-header">{{ t('site.backToTop') }}</a>
       </div>
     </footer>
@@ -145,14 +163,14 @@ header {
 
 .site-nav {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
+  // Let translated navigation wrap within its own column.
+  grid-template-columns: minmax(0, 1fr) auto 18rem;
+  align-items: start;
   gap: 0 var(--space-4);
   padding-block: var(--space-2);
 }
 
-.site-nav-links,
-.language-links {
+.site-nav-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -160,10 +178,14 @@ header {
 }
 
 .language-links {
+  display: grid;
+  grid-template-columns: repeat(3, var(--size-control));
   justify-self: end;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
 }
 
-@media (max-width: 42rem) {
+@media (max-width: 48rem) {
   .site-nav {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -188,11 +210,27 @@ header {
 }
 
 .site-nav a[aria-current],
-.site-nav a:hover,
-.site-nav .language-link {
+.site-nav a:hover {
   color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 0.35em;
+}
+
+.site-nav .language-link {
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-nav .language-link:hover {
+  background: var(--color-tint);
+}
+
+.site-nav .language-link[aria-current] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .site-name {
@@ -217,8 +255,16 @@ footer {
 
 .footer-content {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
   padding-block: var(--space-2);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
 }
 
 .footer-link {

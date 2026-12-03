@@ -10,13 +10,16 @@ test('loads the production home page at a mobile viewport', async ({
   await page.goto('/')
 
   await expect(page).toHaveTitle(
-    'Ambrosius David Haryono | Software Development Engineer',
+    'Ambrosius David Haryono | Backend Software Engineer',
   )
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   const heading = page
     .getByRole('main')
-    .getByRole('heading', { level: 1, name: 'Ambrosius David Haryono' })
+    .getByRole('heading', { level: 1, name: 'Backend Software Engineer' })
   await expect(heading).toBeVisible()
+  await expect(
+    page.getByRole('main').getByText(/7\+ years in banking/),
+  ).toBeVisible()
   await expect(page.getByRole('banner')).toBeVisible()
   await expect(page.getByRole('contentinfo')).toBeVisible()
   await expect(
@@ -52,7 +55,11 @@ test('keeps the homepage section and localizes the career timeline when switchin
   await expect(experience.getByRole('heading', { level: 3 })).toHaveText([
     'OCBC Indonesia',
     'Blibli',
-    'Blibli',
+  ])
+  await expect(experience.getByRole('heading', { level: 4 })).toHaveText([
+    'Software Engineer',
+    'Software Development Engineer, Authentication Squad',
+    'Software Development Engineer, Warehouse Squad',
   ])
   await expect(experience.locator('time').first()).toHaveAttribute(
     'datetime',
@@ -60,6 +67,8 @@ test('keeps the homepage section and localizes the career timeline when switchin
   )
   await expect(experience.locator('time').first()).toHaveText('May 2026')
   await expect(experience.getByText('Present', { exact: true })).toBeVisible()
+  await expect(experience.getByText(/estimated 80% reduction/)).toBeVisible()
+  await expect(experience.getByText(/in repeated Postman tests/)).toBeVisible()
 
   await page.getByRole('link', { name: '日本語' }).click()
   await expect(page).toHaveURL('/ja#experience')
@@ -75,6 +84,7 @@ test('keeps the homepage section and localizes the career timeline when switchin
   await expect(
     japaneseExperience.getByText('現在', { exact: true }),
   ).toBeVisible()
+  await expect(japaneseExperience.getByText(/推定で80%短縮/)).toBeVisible()
   await expect(page.locator('html')).toHaveJSProperty(
     'scrollWidth',
     viewport.width,
@@ -176,7 +186,7 @@ test('previews the design system and operates button states by keyboard', async 
 
   await page.getByRole('link', { name: 'Portfolio', exact: true }).click()
   await expect(page).toHaveTitle(
-    'Ambrosius David Haryono | Software Development Engineer',
+    'Ambrosius David Haryono | Backend Software Engineer',
   )
 })
 
@@ -244,7 +254,7 @@ test('uses Japanese for a direct visit and recovery from an unknown route', asyn
   await page.getByRole('link', { name: 'ポートフォリオに戻る' }).click()
   await expect(page).toHaveURL('/ja')
   await expect(page).toHaveTitle(
-    'Ambrosius David Haryono | ソフトウェア開発エンジニア',
+    'Ambrosius David Haryono | バックエンドエンジニア',
   )
   const primary = page.getByRole('navigation', { name: 'メインナビゲーション' })
   await expect(

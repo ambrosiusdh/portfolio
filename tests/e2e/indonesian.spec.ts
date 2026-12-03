@@ -20,7 +20,7 @@ test.describe('development language switching', () => {
         ['日本語', 'ja'],
       ]) {
         await page.goto(home)
-        await page.getByRole('link', { name, exact: true }).tap()
+        await page.getByRole('link', { name }).tap()
         await expect(page).toHaveURL(new URL(`/${locale}`, home).href)
         await expect(page.locator('html')).toHaveAttribute('lang', locale)
 
@@ -65,4 +65,36 @@ test('links back to the Indonesian home from an unknown page', async ({
   await expect(
     page.getByRole('heading', { name: 'Pengalaman kerja' }),
   ).toBeVisible()
+})
+
+test('keeps the language choices in stable header positions', async ({
+  page,
+}) => {
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    if (width === 1440) {
+      // Exercise wider Japanese navigation text independently of the installed fonts.
+      await page.addStyleTag({
+        content:
+          'html[lang="ja"] .site-nav-links .nav-link { font-size: 1.25rem }',
+      })
+    }
+    const header = page.getByRole('banner')
+    const english = header.getByRole('link', { name: /English/ })
+    const japanese = header.getByRole('link', { name: '日本語' })
+    const indonesian = header.getByRole('link', { name: /Bahasa Indonesia/ })
+    await expect(english).toHaveAttribute('aria-current', 'page')
+    const position = await indonesian.boundingBox()
+    expect(position).not.toBeNull()
+
+    await japanese.click()
+    await expect(japanese).toHaveAttribute('aria-current', 'page')
+    await expect(english).not.toHaveAttribute('aria-current', 'page')
+    expect(await indonesian.boundingBox()).toEqual(position)
+
+    await indonesian.click()
+    await expect(indonesian).toHaveAttribute('aria-current', 'page')
+    expect(await indonesian.boundingBox()).toEqual(position)
+  }
 })
