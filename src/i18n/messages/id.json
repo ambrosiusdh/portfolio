@@ -8,10 +8,9 @@
     "backToTop": "Kembali ke atas"
   },
   "home": {
-    "role": "Pengembang Backend",
-    "description": "Pengembang perangkat lunak dengan pengalaman lebih dari 7 tahun di perbankan dan e-commerce. Kini berfokus pada backend Java dan Spring Boot.",
+    "role": "Pengembang Perangkat Lunak",
+    "description": "Saya memiliki pengalaman lebih dari 7 tahun di perbankan dan e-commerce. Saya mengembangkan layanan backend dengan Java dan Spring Boot serta pernah memimpin modernisasi frontend, termasuk migrasi bertahap dari Vue 2 ke Vue 3.",
     "location": "Jakarta, Indonesia",
-    "relocation": "Terbuka untuk pindah ke Jepang",
     "sectionNavigation": "Daftar isi halaman",
     "skills": {
       "title": "Keahlian teknis",
@@ -60,7 +59,7 @@
     "projectSection": "Proyek unggulan",
     "spokenLanguages": "Bahasa · Indonesia (bahasa ibu), Inggris (tingkat profesional), Jepang (percakapan dasar)",
     "proof": {
-      "title": "Pengalaman backend",
+      "title": "Pilihan hasil kerja",
       "banking": {
         "title": "OCBC · Pembukaan deposito berjangka",
         "description": "Memimpin desain pendanaan dari beberapa rekening dengan pemeriksaan saldo dan pemindahan dana sesuai kebutuhan."
@@ -68,6 +67,10 @@
       "authentication": {
         "title": "Blibli · Autentikasi dan sistem pesan",
         "description": "Menerapkan autentikasi JWT berbasis tenant dengan JWKS serta memisahkan pengiriman OTP dari notifikasi umum di Kafka."
+      },
+      "warehouse": {
+        "title": "Blibli · Modernisasi frontend sistem pengelolaan gudang",
+        "description": "Memimpin tim frontend beranggotakan tiga orang dan merancang migrasi bertahap dari Vue 2 ke Vue 3 untuk sistem pengelolaan gudang."
       }
     }
   },
@@ -84,7 +87,7 @@
     },
     "sections": {
       "problem": "Masalah",
-      "contribution": "Kontribusi saya",
+      "contribution": "Yang saya bangun",
       "decisions": "Keputusan teknis",
       "outcome": "Hasil"
     },
@@ -92,11 +95,11 @@
       "bloom-app": {
         "title": "Bloom App",
         "category": "Perangkat lunak ritel",
-        "summary": "Sistem kasir dan pengelolaan persediaan yang digunakan setiap hari oleh toko ritel keluarga.",
-        "problem": "Staf toko perlu mencatat penjualan, memeriksa stok, dan menelusuri perubahan persediaan saat jumlah barang tidak sesuai dengan catatan.",
-        "contribution": "Saya membuat antarmuka kasir dengan React serta backend dengan Spring Boot untuk penjualan, pelacakan stok, dan pelaporan. Saya juga membuat riwayat perubahan stok yang mencatat jumlah, jenis perubahan, referensi transaksi, dan waktu kejadian.",
+        "summary": "Sistem kasir dan pengelolaan persediaan untuk toko keluarga saya.",
+        "problem": "Di toko keluarga saya, kami masih mencatat stok dengan tangan di buku catatan. Kami berencana memindahkan pencatatan stok ke Bloom App supaya bisa memeriksa stok yang tersedia dan menelusuri perubahannya saat jumlah barang tidak sesuai dengan catatan.",
+        "contribution": "Saya mengembangkan Bloom App secara mandiri dengan bantuan alat pemrograman berbasis AI. Saya membuat antarmuka kasir dengan React serta backend dengan Spring Boot untuk penjualan, pelacakan stok, dan pelaporan. Saya juga membuat riwayat perubahan stok yang mencatat jumlah, jenis perubahan, referensi transaksi, dan waktu kejadian.",
         "decisions": "Checkout menggunakan satu transaksi Spring untuk menyimpan penjualan dan perubahan persediaan. Layanan persediaan mencatat pergerakan stok dan riwayat audit saat memperbarui jumlah barang.",
-        "outcome": "Toko yang dikelola keluarga menggunakan Bloom App untuk transaksi harian, pelacakan stok, dan pelaporan. Staf dapat menggunakan riwayat perubahan stok untuk mencari penyebab selisih persediaan.",
+        "outcome": "Bloom App menggabungkan penjualan, pelacakan stok, dan pelaporan dalam satu sistem. Kami bisa menggunakan riwayat perubahan stok untuk mencari penyebab selisih persediaan.",
         "backendSummary": "Saya membangun pemrosesan penjualan transaksional dengan Java dan Spring Boot, menggunakan PostgreSQL untuk pembaruan stok dan riwayat audit persediaan.",
         "checkout": {
           "title": "Transaksi checkout",
@@ -126,7 +129,7 @@
         "category": "Pengembangan frontend",
         "summary": "Portofolio pengembang perangkat lunak dalam bahasa Inggris, Jepang, dan Indonesia, dengan tautan yang dapat dibagikan dan pemeriksaan otomatis.",
         "problem": "Saya membutuhkan portofolio yang bisa dibaca dan dibagikan oleh perekrut dalam bahasa pilihan mereka. Saat dibagikan, tautan perlu tetap mengarah ke bahasa dan bagian halaman yang sedang dibaca.",
-        "contribution": "Saya membangun situs dengan Vue dan TypeScript, membuat tata letak responsif serta komponen yang dapat dipakai ulang, dan menyiapkan alur verifikasi untuk build produksi.",
+        "contribution": "Saya mengembangkan portofolio ini secara mandiri dengan bantuan alat pemrograman berbasis AI. Saya membangun situs dengan Vue dan TypeScript, membuat tata letak responsif serta komponen yang dapat dipakai ulang, dan menyiapkan pemeriksaan otomatis untuk build produksi.",
         "decisions": "Bahasa ditentukan oleh URL. Halaman berbahasa Jepang berada di /ja dan halaman berbahasa Indonesia di /id. Semua bahasa memakai komponen Vue dan struktur terjemahan yang sama. Playwright menguji hasil build melalui Vite Preview.",
         "outcome": "Pengunjung bisa membuka halaman secara langsung atau mengganti bahasa sambil tetap berada di bagian yang sama. Untuk pull request ke main, GitHub Actions memeriksa format, lint, dan tipe, menjalankan pengujian unit dan browser, serta membuat build produksi."
       }
@@ -134,7 +137,7 @@
   },
   "contact": {
     "title": "Kontak",
-    "description": "Saya terbuka untuk peluang kerja sebagai pengembang backend di Jepang.",
+    "description": "Hubungi saya di LinkedIn untuk membahas pekerjaan saya atau peluang kerja sama.",
     "profilesTitle": "Profil profesional",
     "profiles": {
       "linkedin": "Hubungi saya melalui LinkedIn",

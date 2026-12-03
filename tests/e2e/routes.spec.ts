@@ -5,9 +5,9 @@ import { locales, localizedPath } from '../../src/i18n/locales'
 const publicPages = [
   {
     path: '/',
-    en: 'Backend Software Engineer',
-    ja: 'バックエンドエンジニア',
-    id: 'Pengembang Backend',
+    en: 'Software Engineer',
+    ja: 'ソフトウェアエンジニア',
+    id: 'Pengembang Perangkat Lunak',
   },
   { path: '/projects', en: 'Projects', ja: '制作実績', id: 'Proyek' },
   {

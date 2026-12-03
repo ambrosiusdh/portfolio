@@ -9,16 +9,20 @@ test('loads the production home page at a mobile viewport', async ({
 }) => {
   await page.goto('/')
 
-  await expect(page).toHaveTitle(
-    'Ambrosius David Haryono | Backend Software Engineer',
-  )
+  await expect(page).toHaveTitle('Ambrosius David Haryono | Software Engineer')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  const heading = page
+  const profile = page
     .getByRole('main')
-    .getByRole('heading', { level: 1, name: 'Backend Software Engineer' })
-  await expect(heading).toBeVisible()
+    .getByRole('region', { name: 'Software Engineer' })
   await expect(
-    page.getByRole('main').getByText(/7\+ years across banking and e-commerce/),
+    profile.getByRole('heading', { level: 1, name: 'Software Engineer' }),
+  ).toBeVisible()
+  await expect(
+    profile.getByText(/7\+ years of experience in banking and e-commerce/),
+  ).toBeVisible()
+  await expect(profile.getByText(/Vue 2 to Vue 3 migration/)).toBeVisible()
+  await expect(
+    profile.getByText('Jakarta, Indonesia', { exact: true }),
   ).toBeVisible()
   await expect(
     page.getByRole('link', { name: 'OCBC · Time Deposit onboarding' }),
@@ -26,6 +30,11 @@ test('loads the production home page at a mobile viewport', async ({
   await expect(
     page.getByRole('link', { name: 'Blibli · Authentication and messaging' }),
   ).toBeInViewport({ ratio: 1 })
+  await expect(
+    page.getByRole('link', {
+      name: 'Blibli · Warehouse frontend modernization',
+    }),
+  ).toHaveAttribute('href', '#experience-warehouse')
   await expect(page.getByRole('banner')).toBeVisible()
   await expect(page.getByRole('contentinfo')).toBeVisible()
   await expect(
@@ -208,9 +217,7 @@ test('previews the design system and operates button states by keyboard', async 
   await expect(status).toHaveText('No example selected.')
 
   await page.getByRole('link', { name: 'Portfolio', exact: true }).click()
-  await expect(page).toHaveTitle(
-    'Ambrosius David Haryono | Backend Software Engineer',
-  )
+  await expect(page).toHaveTitle('Ambrosius David Haryono | Software Engineer')
 })
 
 test('switches languages without losing the page, query, or section', async ({
@@ -277,7 +284,7 @@ test('uses Japanese for a direct visit and recovery from an unknown route', asyn
   await page.getByRole('link', { name: 'ポートフォリオに戻る' }).click()
   await expect(page).toHaveURL('/ja')
   await expect(page).toHaveTitle(
-    'Ambrosius David Haryono | バックエンドエンジニア',
+    'Ambrosius David Haryono | ソフトウェアエンジニア',
   )
   const primary = page.getByRole('navigation', { name: 'メインナビゲーション' })
   await expect(

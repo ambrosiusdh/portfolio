@@ -18,7 +18,7 @@ test('opens both case studies from the portfolio and shows their public source l
   await expectUiLinks()
 
   await page
-    .getByRole('region', { name: 'Backend Software Engineer' })
+    .getByRole('region', { name: 'Software Engineer' })
     .getByRole('link', { name: 'Bloom App' })
     .click()
   await expect(page).toHaveURL('/projects/bloom-app')
@@ -43,6 +43,12 @@ test('opens both case studies from the portfolio and shows their public source l
   await expect(
     main.getByRole('heading', { level: 1, name: 'Bloom App' }),
   ).toBeVisible()
+  await expect(main.getByRole('region', { name: 'Problem' })).toContainText(
+    'we still record stock by hand in a paper logbook',
+  )
+  await expect(
+    main.getByRole('region', { name: 'What I built' }),
+  ).toContainText('I developed Bloom App independently')
   await expect(
     main.getByRole('region', { name: 'Technical decisions' }),
   ).toContainText('one Spring transaction')
@@ -71,8 +77,8 @@ test('opens both case studies from the portfolio and shows their public source l
   await expect(page).toHaveURL('/projects/portfolio')
   await expect(page).toHaveTitle('Multilingual Portfolio | Portfolio')
   await expect(
-    main.getByRole('region', { name: 'My contribution' }),
-  ).toContainText('Vue and TypeScript')
+    main.getByRole('region', { name: 'What I built' }),
+  ).toContainText('I developed this portfolio independently')
   await expect(
     main.getByRole('link', { name: 'Portfolio UI on GitHub' }),
   ).toHaveAttribute('href', 'https://github.com/ambrosiusdh/portfolio')

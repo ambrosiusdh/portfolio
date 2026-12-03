@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal software engineering portfolio built with Vue 3, TypeScript, and Vite. It presents my backend engineering experience and project case studies in English, Japanese, and Indonesian.
+Personal software engineering portfolio built with Vue 3, TypeScript, and Vite. It presents my backend and frontend engineering experience and project case studies in English, Japanese, and Indonesian.
 
 ## Local development
 

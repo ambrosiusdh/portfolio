@@ -5,17 +5,12 @@ import { RouterLink } from 'vue-router'
 import BaseCard from '../components/common/BaseCard.vue'
 import BaseTag from '../components/common/BaseTag.vue'
 import ResumeDownload from '../components/portfolio/ResumeDownload.vue'
-import {
-  backendStack,
-  experience,
-  profileName,
-  skillGroups,
-} from '../data/portfolio'
+import { experience, profileName, skillGroups } from '../data/portfolio'
 import { bloomProject, projectRouteName, projects } from '../data/projects'
 
 const { t, locale } = useI18n()
 const bloomRoute = { name: projectRouteName(bloomProject.slug) }
-const featuredRoles = ['banking', 'authentication'] as const
+const featuredRoles = ['banking', 'authentication', 'warehouse'] as const
 
 const monthFormatter = computed(
   () =>
@@ -36,11 +31,8 @@ function formatMonth(month: string) {
     <section aria-labelledby="profile-role">
       <p class="profile-name" lang="id">{{ profileName }}</p>
       <h1 id="profile-role">{{ t('home.role') }}</h1>
-      <p class="profile-stack" lang="en">{{ backendStack }}</p>
       <p class="profile-description">{{ t('home.description') }}</p>
-      <p class="profile-location">
-        {{ t('home.location') }} · {{ t('home.relocation') }}
-      </p>
+      <p class="profile-location">{{ t('home.location') }}</p>
       <div class="home-links">
         <RouterLink class="action-link action-link--primary" :to="bloomRoute">
           {{ t('projects.items.bloom-app.title') }}
@@ -197,14 +189,12 @@ p {
 }
 
 .profile-name,
-.profile-stack,
 h2,
 .employer > h3 {
   color: var(--color-accent);
 }
 
-.profile-name,
-.profile-stack {
+.profile-name {
   font-weight: 650;
 }
 
@@ -224,7 +214,6 @@ h1:lang(ja) {
 
 .profile-description {
   max-inline-size: 60ch;
-  margin-block-start: var(--space-4);
   font-size: var(--text-lead);
 }
 
@@ -380,7 +369,6 @@ h4 {
     font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
   }
 
-  .profile-description,
   .profile-location,
   .home-links {
     margin-block-start: var(--space-2);
@@ -474,6 +462,12 @@ h4 {
   .experience-period {
     grid-column: 1;
     grid-row: 1;
+  }
+}
+
+@media (min-width: 56rem) {
+  .proof-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 </style>
