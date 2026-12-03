@@ -35,7 +35,7 @@ test.describe('HTML metadata', () => {
     await expect(page).toHaveTitle('Contact | Portfolio')
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
-      /software engineering opportunities in Japan/,
+      'Get in touch on LinkedIn to discuss my work or potential opportunities.',
     )
 
     await page.goto('/404')

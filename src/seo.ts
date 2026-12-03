@@ -1,4 +1,4 @@
-import { backendStack, profileName } from './data/portfolio.ts'
+import { profileName } from './data/portfolio.ts'
 import { projectRouteName, projects } from './data/projects.ts'
 import {
   defaultLocale,
@@ -52,8 +52,7 @@ export function pageMetadata(
     name === 'home'
       ? `${profileName} | ${translate('home.role')}`
       : `${translate(page?.titleKey ?? 'notFound.title')} | ${translate('site.name')}`
-  const summary = translate(page?.descriptionKey ?? 'notFound.description')
-  const description = name === 'home' ? `${backendStack}. ${summary}` : summary
+  const description = translate(page?.descriptionKey ?? 'notFound.description')
   const tags: {
     element: 'meta' | 'link'
     attributes: Record<string, string>

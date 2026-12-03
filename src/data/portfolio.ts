@@ -1,5 +1,4 @@
 export const profileName = 'Ambrosius David Haryono'
-export const backendStack = 'Java · Spring Boot'
 
 export const skillGroups = [
   {

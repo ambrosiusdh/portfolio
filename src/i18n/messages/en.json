@@ -8,10 +8,9 @@
     "backToTop": "Back to top"
   },
   "home": {
-    "role": "Backend Software Engineer",
-    "description": "Software engineer with 7+ years across banking and e-commerce, currently focused on Java and Spring Boot backend development.",
+    "role": "Software Engineer",
+    "description": "I have 7+ years of experience in banking and e-commerce. I build backend services with Java and Spring Boot and have led frontend modernization, including a gradual Vue 2 to Vue 3 migration.",
     "location": "Jakarta, Indonesia",
-    "relocation": "Open to relocating to Japan",
     "sectionNavigation": "On this page",
     "skills": {
       "title": "Technical skills",
@@ -60,7 +59,7 @@
     "projectSection": "Featured projects",
     "spokenLanguages": "Languages · Indonesian (native), English (professional working), Japanese (basic conversational)",
     "proof": {
-      "title": "Selected backend work",
+      "title": "Selected work",
       "banking": {
         "title": "OCBC · Time Deposit onboarding",
         "description": "Led the design of multi-account funding with balance checks and fund transfers when needed before asynchronous placement."
@@ -68,6 +67,10 @@
       "authentication": {
         "title": "Blibli · Authentication and messaging",
         "description": "Implemented tenant-based JWT authentication with JWKS and isolated time-sensitive OTP traffic in Kafka."
+      },
+      "warehouse": {
+        "title": "Blibli · Warehouse frontend modernization",
+        "description": "Led a three-person frontend team and designed a gradual Vue 2 to Vue 3 migration for the warehouse management system."
       }
     }
   },
@@ -84,7 +87,7 @@
     },
     "sections": {
       "problem": "Problem",
-      "contribution": "My contribution",
+      "contribution": "What I built",
       "decisions": "Technical decisions",
       "outcome": "Outcome"
     },
@@ -92,11 +95,11 @@
       "bloom-app": {
         "title": "Bloom App",
         "category": "Retail software",
-        "summary": "A point-of-sale and inventory system used daily by family-run retail stores.",
-        "problem": "Staff needed to record sales, see what was in stock, and trace inventory changes when quantities did not match.",
+        "summary": "A point-of-sale and inventory system for my family’s store.",
+        "problem": "At my family’s store, we still record stock by hand in a paper logbook. We plan to move those records into Bloom App so we can check what’s in stock and trace changes when counts don’t match.",
         "contribution": "I built a React cashier interface and a Spring Boot backend for sales, stock tracking, and reporting. I also implemented an inventory movement history with quantities, movement types, transaction references, and timestamps.",
         "decisions": "Checkout uses one Spring transaction for the sale and inventory writes. The inventory service records a stock movement and an audit entry alongside the quantity update.",
-        "outcome": "Family-run stores use Bloom App for daily sales, stock tracking, and reporting. The movement history gives staff a record they can use to investigate stock discrepancies.",
+        "outcome": "Bloom App brings sales, stock tracking, and reporting into one system. The inventory movement history gives us a way to investigate stock discrepancies.",
         "backendSummary": "I built transactional sales processing in Java and Spring Boot, with PostgreSQL stock updates and an inventory audit trail.",
         "checkout": {
           "title": "Checkout transaction",
@@ -126,7 +129,7 @@
         "category": "Frontend engineering",
         "summary": "An engineering portfolio in English, Japanese, and Indonesian with shareable links and automated checks.",
         "problem": "I needed a portfolio that recruiters could read and share in their preferred supported language. A shared link needed to preserve the language and the section the reader was viewing.",
-        "contribution": "I built the Vue and TypeScript site, its responsive layout and reusable components, and the verification workflow for production builds.",
+        "contribution": "I built the site in Vue and TypeScript, created a responsive layout and reusable components, and set up automated checks for production builds.",
         "decisions": "The URL selects the language, with Japanese pages under /ja and Indonesian pages under /id. All languages use the same Vue components and message schema. Playwright verifies the compiled site through Vite Preview.",
         "outcome": "Visitors can open a page directly or switch languages while keeping their place. GitHub Actions runs formatting, linting, type checking, unit tests, the production build, and browser tests for pull requests into main."
       }
@@ -134,7 +137,7 @@
   },
   "contact": {
     "title": "Contact",
-    "description": "I’m open to backend software engineering opportunities in Japan.",
+    "description": "Get in touch on LinkedIn to discuss my work or potential opportunities.",
     "profilesTitle": "Professional profiles",
     "profiles": {
       "linkedin": "Message me on LinkedIn",

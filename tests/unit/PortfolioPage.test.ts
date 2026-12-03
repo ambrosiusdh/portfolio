@@ -18,5 +18,5 @@ test('renders the portfolio heading inside the main landmark', async () => {
   const heading = container.querySelector('main h1')?.textContent
   app.unmount()
 
-  expect(heading).toBe('Backend Software Engineer')
+  expect(heading).toBe('Software Engineer')
 })
