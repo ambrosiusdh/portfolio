@@ -3,12 +3,13 @@
     "name": "ポートフォリオ",
     "primaryNavigation": "メインナビゲーション",
     "languageNavigation": "表示言語",
+    "darkMode": "ダークモード",
     "skipToMain": "メインコンテンツに移動",
     "backToTop": "ページの先頭へ"
   },
   "home": {
     "role": "バックエンドエンジニア",
-    "description": "銀行・EC分野で7年以上の開発経験があります。オンライン申込、認証、イベント駆動型メッセージングを支えるバックエンドを開発しています。",
+    "description": "銀行・EC分野で7年以上の開発経験があり、現在はJavaとSpring Bootでのバックエンド開発に注力しています。",
     "location": "インドネシア・ジャカルタ",
     "relocation": "日本への転居にも前向きです",
     "sectionNavigation": "このページの目次",
@@ -32,8 +33,9 @@
             "onboarding": "インドネシアとシンガポールの開発チームと連携し、定期預金のオンライン申込機能の設計・実装を主導しました。残高確認、条件に応じた資金移動、非同期での預入処理により、複数口座からの入金に対応しました。",
             "premiumOnboarding": "既存顧客がプレミアムバンキングへ切り替えるためのオンライン申込機能を提供し、申込手続きにかかる時間を推定で80%短縮することに貢献しました。",
             "workerRecovery": "PostgreSQLの行ロックでジョブを取得する既存のワーカー基盤を拡張し、回数を設定できる自動再試行と、タイムアウトに基づく停滞タスクの復旧を追加しました。",
-            "reactivePerformance": "Project Reactorで申込時の初期処理を見直し、照会とデータベース操作を並行実行できるようにしました。Postmanでの繰り返しテストでは、APIの応答時間が1〜3秒から300〜1,000ミリ秒に短縮されました。"
-          }
+            "reactivePerformance": "Project Reactorで申込時の初期処理を見直し、照会とデータベース操作を並行実行できるようにしました。Postmanでの繰り返しテストでは、APIの応答時間が{comparison}に短縮されました。"
+          },
+          "responseTimeComparison": "1〜3秒から300〜1,000ミリ秒"
         },
         "authentication": {
           "title": "ソフトウェア開発エンジニア（認証チーム）",
@@ -44,30 +46,30 @@
           }
         },
         "warehouse": {
-          "title": "ソフトウェア開発エンジニア（倉庫管理チーム）",
+          "title": "ソフトウェア開発エンジニア{squad}",
           "highlights": {
             "modernization": "倉庫管理システムのフロントエンド刷新を主導し、Vue 2とVue 3を併用しながら段階的に移行する構成を設計しました。",
             "migration": "本番稼働中のアプリケーション2件をVue 3に移行し、JSPアプリケーション1件をSpring Boot 2から3に更新しました。",
             "teamLeadership": "3人のフロントエンドチームを率い、設計判断とプルリクエストのレビューを担当し、若手開発者2人を育成しました。"
-          }
+          },
+          "squad": "（倉庫管理チーム）"
         }
       }
     },
-    "bloomLink": "Bloom Appの開発事例を見る",
+    "resumeLink": "英文履歴書（PDF）",
     "projectSection": "注目の制作実績",
     "spokenLanguages": "言語 · インドネシア語（母語）、英語（業務レベル）、日本語（日常会話の初級）",
     "outcome": {
       "title": "OCBC Indonesia · プレミアムバンキング",
       "value": "80%",
-      "description": "既存顧客がプレミアムバンキングへ切り替える際の申込時間の短縮率。",
-      "link": "OCBCでの担当業務を見る",
+      "description": "プレミアムバンキングへの切り替えにかかる申込時間を短縮。",
       "qualifier": "推定"
     },
     "proof": {
       "title": "主なバックエンド開発実績",
       "banking": {
         "title": "OCBC · 定期預金のオンライン申込",
-        "description": "インドネシアとシンガポールの開発チームと連携し、複数口座からの入金機能の設計・実装を主導しました。"
+        "description": "複数口座からの入金機能の設計を主導しました。残高を確認し、必要に応じて資金を移動してから、非同期で預入処理を行う仕組みです。"
       },
       "authentication": {
         "title": "Blibli · 認証とメッセージング",
@@ -118,7 +120,11 @@
           "stock": "変動前 → 変動後の在庫数",
           "reference": "売上番号",
           "auditSource": "在庫変動処理のコードを見る",
-          "recordedAt": "記録日時"
+          "recordedAt": "記録日時",
+          "jumpLink": "販売処理の流れを見る",
+          "concurrentTitle": "残り1点を2台のレジで同時に販売",
+          "concurrentDescription": "Bloomの後続リビジョンのPostgreSQL統合テストでは、最後の1点に対して2件の販売処理を同時に実行します。売上と在庫変動が各1件記録され、在庫が0になり、もう一方は在庫不足エラーになることを確認するテストです。",
+          "concurrentSource": "同時販売処理のテストを見る"
         }
       },
       "portfolio": {

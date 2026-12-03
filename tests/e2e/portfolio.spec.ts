@@ -18,8 +18,12 @@ test('loads the production home page at a mobile viewport', async ({
     .getByRole('heading', { level: 1, name: 'Backend Software Engineer' })
   await expect(heading).toBeVisible()
   await expect(
-    page.getByRole('main').getByText(/7\+ years in banking/),
+    page.getByRole('main').getByText(/7\+ years across banking and e-commerce/),
   ).toBeVisible()
+  await expect(page.locator('.outcome-card')).toBeInViewport({ ratio: 1 })
+  await expect(
+    page.getByRole('link', { name: 'OCBC · Time Deposit onboarding' }),
+  ).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole('banner')).toBeVisible()
   await expect(page.getByRole('contentinfo')).toBeVisible()
   await expect(
@@ -103,7 +107,7 @@ test('supports keyboard navigation and restores the previous scroll position', a
   const components = main.getByRole('heading', { name: 'Components' })
   await expect(components).toBeInViewport()
   await expect(
-    primary.getByRole('link', { name: 'Design system' }),
+    page.getByRole('contentinfo').getByRole('link', { name: 'Design system' }),
   ).toHaveAttribute('aria-current', 'page')
 
   await page.keyboard.press('Tab')
@@ -261,7 +265,13 @@ test('uses Japanese for a direct visit and recovery from an unknown route', asyn
     primary.getByRole('link', { name: 'ポートフォリオ' }),
   ).toHaveAttribute('aria-current', 'page')
 
-  await primary.getByRole('link', { name: 'デザインシステム' }).click()
+  await expect(
+    primary.getByRole('link', { name: 'デザインシステム' }),
+  ).toHaveCount(0)
+  await page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: 'デザインシステム' })
+    .click()
   await expect(page).toHaveURL('/ja/design-system')
   await expect(page.getByRole('link', { name: 'ページの先頭へ' })).toBeVisible()
 })

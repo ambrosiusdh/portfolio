@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { Translation, useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import BaseCard from '../components/common/BaseCard.vue'
 import BaseTag from '../components/common/BaseTag.vue'
@@ -44,20 +44,27 @@ function formatMonth(month: string) {
         </p>
         <div class="home-links">
           <RouterLink class="action-link action-link--primary" :to="bloomRoute">
-            {{ t('home.bloomLink') }}
+            {{ t('projects.items.bloom-app.title') }}
           </RouterLink>
-          <ResumeDownload class="action-link" />
+          <ResumeDownload class="action-link">
+            {{ t('home.resumeLink') }}
+          </ResumeDownload>
         </div>
       </div>
 
       <aside class="outcome-card" aria-labelledby="premium-outcome">
-        <h2 id="premium-outcome">{{ t('home.outcome.title') }}</h2>
-        <p class="outcome-value">
-          {{ t('home.outcome.value') }}
-          <span>{{ t('home.outcome.qualifier') }}</span>
-        </p>
-        <p>{{ t('home.outcome.description') }}</p>
-        <a href="#experience-banking">{{ t('home.outcome.link') }}</a>
+        <h2 id="premium-outcome">
+          <a href="#experience-banking">{{ t('home.outcome.title') }}</a>
+        </h2>
+        <div class="outcome-claim">
+          <p class="outcome-value">
+            <span class="outcome-qualifier">{{
+              t('home.outcome.qualifier')
+            }}</span>
+            {{ t('home.outcome.value') }}
+          </p>
+          <p>{{ t('home.outcome.description') }}</p>
+        </div>
       </aside>
     </section>
 
@@ -89,7 +96,20 @@ function formatMonth(month: string) {
           <ol class="experience-list roles" role="list">
             <li v-for="position in group.roles" :key="position.id" class="role">
               <h4 :id="`experience-${position.id}`" tabindex="-1">
-                {{ t(`home.experience.roles.${position.id}.title`) }}
+                <Translation
+                  v-if="position.id === 'warehouse'"
+                  keypath="home.experience.roles.warehouse.title"
+                  scope="global"
+                >
+                  <template #squad>
+                    <span class="warehouse-squad">{{
+                      t('home.experience.roles.warehouse.squad')
+                    }}</span>
+                  </template>
+                </Translation>
+                <template v-else>{{
+                  t(`home.experience.roles.${position.id}.title`)
+                }}</template>
               </h4>
               <p class="experience-period">
                 <time :datetime="position.startMonth">{{
@@ -103,11 +123,24 @@ function formatMonth(month: string) {
               </p>
               <ul class="experience-highlights">
                 <li v-for="highlight in position.highlights" :key="highlight">
-                  {{
+                  <Translation
+                    v-if="highlight === 'reactivePerformance'"
+                    keypath="home.experience.roles.banking.highlights.reactivePerformance"
+                    scope="global"
+                  >
+                    <template #comparison>
+                      <strong>{{
+                        t(
+                          'home.experience.roles.banking.responseTimeComparison',
+                        )
+                      }}</strong>
+                    </template>
+                  </Translation>
+                  <template v-else>{{
                     t(
                       `home.experience.roles.${position.id}.highlights.${highlight}`,
                     )
-                  }}
+                  }}</template>
                 </li>
               </ul>
               <p class="role-stack" lang="en">
@@ -228,9 +261,6 @@ h1:lang(ja) {
 }
 
 .outcome-card {
-  display: grid;
-  align-content: center;
-  justify-items: start;
   padding: clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid var(--color-divider);
   border-block-start: 3px solid var(--color-accent);
@@ -243,12 +273,23 @@ h1:lang(ja) {
   font-weight: 700;
 }
 
-.outcome-card .outcome-value {
+.outcome-card h2 a {
+  display: inline-flex;
+  min-block-size: 1.5rem;
+  align-items: center;
+}
+
+.outcome-claim {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.outcome-value {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--space-2);
-  margin-block: var(--space-2);
   color: var(--color-accent);
   font-size: clamp(3rem, 9vw, 5.25rem);
   font-weight: 750;
@@ -256,23 +297,17 @@ h1:lang(ja) {
   letter-spacing: -0.055em;
 }
 
-.outcome-value span {
+.outcome-qualifier {
   font-size: var(--text-small);
   line-height: var(--line-body);
   letter-spacing: normal;
 }
 
-.outcome-card a,
 .featured-project > a,
 .section-links a {
   display: inline-flex;
   min-block-size: var(--size-control);
   align-items: center;
-}
-
-.outcome-card a {
-  margin-block-start: var(--space-2);
-  font-weight: 650;
 }
 
 .selected-work,
@@ -385,6 +420,75 @@ h4 {
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-block-start: var(--space-3);
+}
+
+@media (width < 56rem) {
+  .introduction {
+    gap: var(--space-3);
+  }
+
+  h1 {
+    margin-block-end: var(--space-2);
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .profile-description,
+  .profile-location,
+  .home-links {
+    margin-block-start: var(--space-2);
+  }
+
+  .profile-description {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .home-links {
+    gap: var(--space-2);
+  }
+
+  .home-links .action-link {
+    padding-inline: var(--space-2);
+    font-size: var(--text-small);
+  }
+
+  .outcome-card {
+    padding: var(--space-3);
+  }
+
+  .outcome-claim {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+
+  .outcome-value {
+    flex-direction: column;
+    font-size: 2.5rem;
+  }
+
+  .selected-work {
+    margin-block-start: calc(-1 * var(--space-3));
+    padding-block-start: var(--space-3);
+  }
+
+  .selected-work > h2 {
+    margin-block-end: var(--space-3);
+  }
+
+  .proof-grid li {
+    padding: var(--space-3);
+  }
+
+  .proof-grid a {
+    min-block-size: 1.5rem;
+  }
+}
+
+@media (width < 42rem) {
+  .warehouse-squad:lang(ja) {
+    display: block;
+  }
 }
 
 @media (min-width: 42rem) {

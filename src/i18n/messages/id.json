@@ -3,12 +3,13 @@
     "name": "Portofolio",
     "primaryNavigation": "Navigasi utama",
     "languageNavigation": "Pilihan bahasa",
+    "darkMode": "Mode gelap",
     "skipToMain": "Langsung ke konten utama",
     "backToTop": "Kembali ke atas"
   },
   "home": {
     "role": "Pengembang Backend",
-    "description": "Lebih dari 7 tahun di perbankan dan e-commerce, mengembangkan layanan backend untuk pendaftaran nasabah digital, autentikasi, dan sistem pesan berbasis peristiwa.",
+    "description": "Pengembang perangkat lunak dengan pengalaman lebih dari 7 tahun di perbankan dan e-commerce. Kini berfokus pada backend Java dan Spring Boot.",
     "location": "Jakarta, Indonesia",
     "relocation": "Terbuka untuk pindah ke Jepang",
     "sectionNavigation": "Daftar isi halaman",
@@ -32,8 +33,9 @@
             "onboarding": "Memimpin perancangan dan implementasi pembukaan deposito berjangka secara digital bersama tim di Indonesia dan Singapura. Alurnya mendukung pendanaan dari beberapa rekening melalui validasi saldo, pemindahan dana berdasarkan kondisi, dan penempatan deposito secara asinkron.",
             "premiumOnboarding": "Menghadirkan proses digital untuk nasabah yang beralih ke layanan perbankan premium, sehingga ikut mengurangi waktu pendaftaran sekitar 80% berdasarkan estimasi.",
             "workerRecovery": "Mengembangkan kerangka kerja worker berbasis PostgreSQL yang mengambil tugas dengan penguncian baris. Menambahkan percobaan ulang yang dapat dikonfigurasi dan pemulihan tugas berdasarkan batas waktu.",
-            "reactivePerformance": "Mengatur ulang tahap awal pendaftaran dengan Project Reactor agar permintaan data dan operasi basis data dapat berjalan bersamaan. Dalam pengujian berulang dengan Postman, waktu respons turun dari 1–3 detik menjadi 300–1.000 milidetik."
-          }
+            "reactivePerformance": "Mengatur ulang tahap awal pendaftaran dengan Project Reactor agar permintaan data dan operasi basis data dapat berjalan bersamaan. Dalam pengujian berulang dengan Postman, waktu respons API turun {comparison}."
+          },
+          "responseTimeComparison": "dari 1–3 detik menjadi 300–1.000 milidetik"
         },
         "authentication": {
           "title": "Pengembang Perangkat Lunak, Tim Autentikasi",
@@ -44,30 +46,30 @@
           }
         },
         "warehouse": {
-          "title": "Pengembang Perangkat Lunak, Tim Pengelolaan Gudang",
+          "title": "Pengembang Perangkat Lunak, {squad}",
           "highlights": {
             "modernization": "Memimpin modernisasi frontend sistem pengelolaan gudang dan merancang arsitektur yang mendukung Vue 2 dan Vue 3 selama migrasi bertahap.",
             "migration": "Memigrasikan dua aplikasi produksi ke Vue 3 dan memperbarui satu aplikasi JSP dari Spring Boot 2 ke Spring Boot 3.",
             "teamLeadership": "Memimpin tim frontend beranggotakan tiga orang, mengambil keputusan arsitektur, meninjau pull request, dan membimbing dua pengembang junior."
-          }
+          },
+          "squad": "Tim Pengelolaan Gudang"
         }
       }
     },
-    "bloomLink": "Lihat studi kasus Bloom App",
+    "resumeLink": "CV (PDF Inggris)",
     "projectSection": "Proyek unggulan",
     "spokenLanguages": "Bahasa · Indonesia (bahasa ibu), Inggris (tingkat profesional), Jepang (percakapan dasar)",
     "outcome": {
       "title": "OCBC Indonesia · Perbankan premium",
       "value": "80%",
-      "description": "Pengurangan waktu pendaftaran bagi nasabah yang beralih ke layanan perbankan premium.",
-      "link": "Lihat pengalaman di OCBC",
-      "qualifier": "perkiraan"
+      "description": "Pengurangan waktu pendaftaran bagi nasabah yang beralih ke perbankan premium.",
+      "qualifier": "Perkiraan"
     },
     "proof": {
-      "title": "Pengalaman backend pilihan",
+      "title": "Pengalaman backend",
       "banking": {
         "title": "OCBC · Pembukaan deposito berjangka",
-        "description": "Memimpin perancangan dan implementasi pendanaan dari beberapa rekening bersama tim di Indonesia dan Singapura."
+        "description": "Memimpin desain pendanaan dari beberapa rekening dengan pemeriksaan saldo dan pemindahan dana sesuai kebutuhan."
       },
       "authentication": {
         "title": "Blibli · Autentikasi dan sistem pesan",
@@ -118,7 +120,11 @@
           "stock": "Stok sebelum → sesudah",
           "reference": "Referensi penjualan",
           "auditSource": "Lihat kode pergerakan stok",
-          "recordedAt": "Waktu pencatatan"
+          "recordedAt": "Waktu pencatatan",
+          "jumpLink": "Lihat alur checkout",
+          "concurrentTitle": "Dua kasir, satu unit tersisa",
+          "concurrentDescription": "Pengujian integrasi PostgreSQL pada revisi Bloom yang lebih baru mengirim dua checkout untuk unit terakhir. Hasil yang diharapkan adalah satu penjualan dan satu pergerakan stok, dengan stok akhir nol. Checkout kedua ditolak karena stok tidak mencukupi.",
+          "concurrentSource": "Lihat pengujian checkout bersamaan"
         }
       },
       "portfolio": {

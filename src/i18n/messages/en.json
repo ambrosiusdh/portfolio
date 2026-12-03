@@ -3,12 +3,13 @@
     "name": "Portfolio",
     "primaryNavigation": "Primary",
     "languageNavigation": "Languages",
+    "darkMode": "Dark mode",
     "skipToMain": "Skip to main content",
     "backToTop": "Back to top"
   },
   "home": {
     "role": "Backend Software Engineer",
-    "description": "7+ years in banking and e-commerce, building backend services for digital onboarding, authentication, and event-driven messaging.",
+    "description": "Software engineer with 7+ years across banking and e-commerce, currently focused on Java and Spring Boot backend development.",
     "location": "Jakarta, Indonesia",
     "relocation": "Open to relocating to Japan",
     "sectionNavigation": "On this page",
@@ -32,8 +33,9 @@
             "onboarding": "Led the design and implementation of digital time deposit onboarding with teams in Indonesia and Singapore. The workflow supports multi-account funding with balance validation, conditional fund sweeps, and asynchronous deposit placement.",
             "premiumOnboarding": "Delivered digital onboarding for existing customers upgrading to premium banking, contributing to an estimated 80% reduction in onboarding time.",
             "workerRecovery": "Extended a PostgreSQL-backed worker framework that uses row-level locks to claim jobs. Added configurable retries and timeout-based recovery for stalled tasks.",
-            "reactivePerformance": "Restructured onboarding initialization with Project Reactor to run inquiries and database operations concurrently. API response times went from 1–3 seconds to 300–1,000 milliseconds in repeated Postman tests."
-          }
+            "reactivePerformance": "Restructured onboarding initialization with Project Reactor to run inquiries and database operations concurrently. API response times went from {comparison} in repeated Postman tests."
+          },
+          "responseTimeComparison": "1–3 seconds to 300–1,000 milliseconds"
         },
         "authentication": {
           "title": "Software Development Engineer, Authentication Squad",
@@ -44,30 +46,30 @@
           }
         },
         "warehouse": {
-          "title": "Software Development Engineer, Warehouse Squad",
+          "title": "Software Development Engineer, {squad}",
           "highlights": {
             "modernization": "Led the frontend modernization of the warehouse management system and designed a hybrid Vue 2 and Vue 3 architecture for a gradual migration.",
             "migration": "Migrated two production applications to Vue 3 and upgraded a JSP application from Spring Boot 2 to Spring Boot 3.",
             "teamLeadership": "Led a three-person frontend team, made architecture decisions, reviewed pull requests, and mentored two junior developers."
-          }
+          },
+          "squad": "Warehouse Squad"
         }
       }
     },
-    "bloomLink": "View Bloom App case study",
+    "resumeLink": "English résumé (PDF)",
     "projectSection": "Featured project",
     "spokenLanguages": "Languages · Indonesian (native), English (professional working), Japanese (basic conversational)",
     "outcome": {
       "title": "OCBC Indonesia · Premium banking",
       "value": "80%",
-      "description": "Reduction in onboarding time for existing customers upgrading to premium banking.",
-      "link": "View OCBC experience",
-      "qualifier": "estimated"
+      "description": "Reduction in onboarding time for customers upgrading to premium banking.",
+      "qualifier": "Estimated"
     },
     "proof": {
       "title": "Selected backend work",
       "banking": {
         "title": "OCBC · Time Deposit onboarding",
-        "description": "Led design and implementation of multi-account funding with engineering teams in Indonesia and Singapore."
+        "description": "Led the design of multi-account funding with balance checks and fund transfers when needed before asynchronous placement."
       },
       "authentication": {
         "title": "Blibli · Authentication and messaging",
@@ -118,7 +120,11 @@
           "stock": "Stock before → after",
           "reference": "Sale reference",
           "auditSource": "View stock movement code",
-          "recordedAt": "Recorded at"
+          "recordedAt": "Recorded at",
+          "jumpLink": "View checkout flow",
+          "concurrentTitle": "Two cashiers, one item left",
+          "concurrentDescription": "A PostgreSQL integration test for a later Bloom revision submits two checkouts for the last unit. It expects one sale and one stock movement, with zero stock remaining. The second checkout receives an insufficient-stock error.",
+          "concurrentSource": "View the concurrent checkout test"
         }
       },
       "portfolio": {
