@@ -17,7 +17,9 @@ import { languages, localePrefix, locales } from '../i18n/locales'
 const route = useRoute()
 const router = useRouter()
 const { t, locale } = useI18n()
+const siteHeader = useTemplateRef<HTMLElement>('siteHeader')
 const mainContent = useTemplateRef<HTMLElement>('mainContent')
+let headerObserver: ResizeObserver | undefined
 const fragment = ref(window.location.hash)
 const languageLinks = computed(() =>
   locales.map((language) => {
@@ -34,9 +36,31 @@ function updateFragment() {
   fragment.value = window.location.hash
 }
 
+function focusHeader() {
+  requestAnimationFrame(() => siteHeader.value?.focus({ preventScroll: true }))
+}
+
 // Native section links and router navigation update the fragment independently.
-onMounted(() => window.addEventListener('hashchange', updateFragment))
-onUnmounted(() => window.removeEventListener('hashchange', updateFragment))
+onMounted(() => {
+  window.addEventListener('hashchange', updateFragment)
+
+  const header = siteHeader.value
+  if (!header) return
+
+  const updateScrollPadding = () => {
+    document.documentElement.style.scrollPaddingBlockStart = `${header.offsetHeight}px`
+  }
+  updateScrollPadding()
+  if (typeof ResizeObserver !== 'undefined') {
+    headerObserver = new ResizeObserver(updateScrollPadding)
+    headerObserver.observe(header)
+  }
+})
+onUnmounted(() => {
+  window.removeEventListener('hashchange', updateFragment)
+  headerObserver?.disconnect()
+  document.documentElement.style.removeProperty('scroll-padding-block-start')
+})
 watch(() => route.fullPath, updateFragment)
 
 watch(
@@ -58,7 +82,7 @@ watch(
   <div class="site-layout">
     <a class="skip-link" href="#main-content">{{ t('site.skipToMain') }}</a>
 
-    <header id="site-header" tabindex="-1">
+    <header id="site-header" ref="siteHeader" tabindex="-1">
       <nav
         class="site-container site-nav"
         :aria-label="t('site.primaryNavigation')"
@@ -136,7 +160,9 @@ watch(
             {{ t('designSystem.title') }}
           </RouterLink>
         </div>
-        <a class="footer-link" href="#site-header">{{ t('site.backToTop') }}</a>
+        <a class="footer-link" href="#top" @click="focusHeader">{{
+          t('site.backToTop')
+        }}</a>
       </div>
     </footer>
   </div>
@@ -158,6 +184,9 @@ watch(
 }
 
 header {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
   border-block-end: 1px solid var(--color-divider);
   background: var(--color-surface);
   outline-offset: -2px;
@@ -165,24 +194,28 @@ header {
 
 .site-nav {
   display: grid;
-  // Let translated navigation wrap within its own column.
-  grid-template-columns: minmax(0, 1fr) auto 21rem;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: start;
   gap: 0 var(--space-4);
   padding-block: var(--space-2);
 }
 
 .site-nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-1) var(--space-4);
+  display: grid;
+  // Keep the language switch in place when the navigation labels change.
+  grid-template-columns: repeat(2, 5.5rem) var(--size-control);
+  align-items: center;
+  justify-items: center;
+  column-gap: var(--space-2);
+  text-align: center;
 }
 
 .language-links {
   display: grid;
-  grid-template-columns: repeat(3, var(--size-control));
+  grid-template-columns: repeat(3, clamp(3.25rem, 15vw, 4rem));
   justify-self: end;
+  gap: var(--space-1);
+  padding-inline: var(--space-1);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
 }
@@ -190,12 +223,14 @@ header {
 @media (max-width: 51rem) {
   .site-nav {
     grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
   }
 
   .site-nav-links {
+    display: flex;
+    flex-wrap: wrap;
     grid-column: 1 / -1;
     justify-content: space-between;
-    column-gap: var(--space-2);
   }
 }
 
@@ -228,11 +263,13 @@ header {
 
 .site-nav .language-link:hover {
   background: var(--color-tint);
+  text-decoration: none;
 }
 
 .site-nav .language-link[aria-current] {
   background: var(--color-accent);
   color: var(--color-on-accent);
+  text-decoration: none;
 }
 
 .site-name {
@@ -249,6 +286,10 @@ main {
   min-inline-size: 0;
   padding-block: clamp(2rem, 6vw, 5rem) var(--space-8);
   outline-offset: -2px;
+}
+
+main:has(.portfolio-home) {
+  padding-block-start: clamp(var(--space-6), 5vw, var(--space-8));
 }
 
 footer {
@@ -285,7 +326,7 @@ footer {
 
 .skip-link {
   position: fixed;
-  z-index: 1;
+  z-index: 2;
   inset-block-start: var(--space-2);
   inset-inline-start: var(--space-gutter);
   padding: var(--space-2) var(--space-4);

@@ -33,13 +33,15 @@ const { t } = useI18n()
             {{ t('projects.items.bloom-app.backendSummary') }}
           </p>
           <ProjectTechnologies :technologies="project.technologies" />
-          <a
-            v-if="project.slug === 'bloom-app'"
-            class="backend-link"
-            :href="project.repositories[0].url"
-          >
-            {{ t('projects.repositories.backend') }}
-          </a>
+          <div class="project-links">
+            <a
+              v-for="repository in project.repositories"
+              :key="repository.url"
+              :href="repository.url"
+            >
+              {{ t(`projects.repositories.${repository.label}`) }}
+            </a>
+          </div>
         </BaseCard>
       </li>
     </ul>
@@ -87,11 +89,16 @@ const { t } = useI18n()
   max-inline-size: 50ch;
 }
 
-.backend-link {
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+}
+
+.project-links a {
   display: inline-flex;
   min-block-size: var(--size-control);
   align-items: center;
-  justify-self: start;
 }
 
 @media (min-width: 42rem) {

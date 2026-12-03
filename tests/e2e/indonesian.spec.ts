@@ -86,7 +86,18 @@ test('keeps the language choices in stable header positions', async ({
     const indonesian = header.getByRole('link', { name: /Bahasa Indonesia/ })
     await expect(english).toHaveAttribute('aria-current', 'page')
     const position = await indonesian.boundingBox()
-    expect(position).not.toBeNull()
+    if (!position)
+      throw new Error('The Indonesian language link must be visible')
+    expect(position.width).toBeGreaterThan(position.height)
+    if (width === 1440) {
+      const projects = await header
+        .getByRole('link', { name: 'Projects' })
+        .boundingBox()
+      if (!projects) throw new Error('The Projects link must be visible')
+      const gap = projects.x - (position.x + position.width)
+      expect(gap).toBeGreaterThan(0)
+      expect(gap).toBeLessThan(48)
+    }
 
     await japanese.click()
     await expect(japanese).toHaveAttribute('aria-current', 'page')

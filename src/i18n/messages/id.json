@@ -79,8 +79,8 @@
     "resources": "Informasi proyek",
     "repositories": {
       "backend": "Backend di GitHub",
-      "frontend": "Frontend di GitHub",
-      "portfolio": "Portofolio di GitHub"
+      "frontend": "Bloom UI di GitHub",
+      "portfolio": "UI Portofolio di GitHub"
     },
     "sections": {
       "problem": "Masalah",

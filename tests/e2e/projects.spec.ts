@@ -6,6 +6,17 @@ test('opens both case studies from the portfolio and shows their public source l
   page,
 }) => {
   await page.goto('/')
+  const main = page.getByRole('main')
+  const expectUiLinks = async () => {
+    await expect(
+      main.getByRole('link', { name: 'Bloom UI on GitHub' }),
+    ).toHaveAttribute('href', 'https://github.com/ambrosiusdh/bloom-ui')
+    await expect(
+      main.getByRole('link', { name: 'Portfolio UI on GitHub' }),
+    ).toHaveAttribute('href', 'https://github.com/ambrosiusdh/portfolio')
+  }
+  await expectUiLinks()
+
   await page
     .getByRole('region', { name: 'Backend Software Engineer' })
     .getByRole('link', { name: 'Bloom App' })
@@ -15,7 +26,7 @@ test('opens both case studies from the portfolio and shows their public source l
   await expect(page).toHaveURL('/projects')
   await expect(page).toHaveTitle('Projects | Portfolio')
 
-  const main = page.getByRole('main')
+  await expectUiLinks()
   const projects = page
     .getByRole('navigation', { name: 'Primary' })
     .getByRole('link', { name: 'Projects' })
@@ -51,7 +62,7 @@ test('opens both case studies from the portfolio and shows their public source l
     main.getByRole('link', { name: 'Backend on GitHub' }),
   ).toHaveAttribute('href', 'https://github.com/ambrosiusdh/bloom-app')
   await expect(
-    main.getByRole('link', { name: 'Frontend on GitHub' }),
+    main.getByRole('link', { name: 'Bloom UI on GitHub' }),
   ).toHaveAttribute('href', 'https://github.com/ambrosiusdh/bloom-ui')
 
   await main.getByRole('link', { name: 'All projects' }).click()
@@ -63,7 +74,7 @@ test('opens both case studies from the portfolio and shows their public source l
     main.getByRole('region', { name: 'My contribution' }),
   ).toContainText('Vue and TypeScript')
   await expect(
-    main.getByRole('link', { name: 'Portfolio on GitHub' }),
+    main.getByRole('link', { name: 'Portfolio UI on GitHub' }),
   ).toHaveAttribute('href', 'https://github.com/ambrosiusdh/portfolio')
 })
 
