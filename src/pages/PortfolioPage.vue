@@ -423,6 +423,39 @@ h4 {
   }
 }
 
+@media (width < 25rem) {
+  .portfolio-home {
+    gap: var(--space-5);
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 0.75rem + 5vw, 2rem);
+  }
+
+  .home-links {
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+  }
+
+  .home-links .action-link {
+    min-inline-size: 0;
+    padding-inline: var(--space-1);
+    overflow-wrap: anywhere;
+  }
+
+  .selected-work > h2 {
+    font-size: clamp(1.25rem, 6vw, 1.5rem);
+  }
+
+  .proof-grid li {
+    padding-block: var(--space-2);
+  }
+
+  .proof-grid p {
+    line-height: 1.5;
+  }
+}
+
 @media (min-width: 42rem) {
   .featured-projects,
   .proof-grid,
