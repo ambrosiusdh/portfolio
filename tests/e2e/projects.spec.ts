@@ -48,7 +48,7 @@ test('opens both case studies from the portfolio and shows their public source l
   )
   await expect(
     main.getByRole('region', { name: 'What I built' }),
-  ).toContainText('I developed Bloom App independently')
+  ).toContainText('I built a React cashier interface')
   await expect(
     main.getByRole('region', { name: 'Technical decisions' }),
   ).toContainText('one Spring transaction')
@@ -78,7 +78,7 @@ test('opens both case studies from the portfolio and shows their public source l
   await expect(page).toHaveTitle('Multilingual Portfolio | Portfolio')
   await expect(
     main.getByRole('region', { name: 'What I built' }),
-  ).toContainText('I developed this portfolio independently')
+  ).toContainText('I built the site in Vue and TypeScript')
   await expect(
     main.getByRole('link', { name: 'Portfolio UI on GitHub' }),
   ).toHaveAttribute('href', 'https://github.com/ambrosiusdh/portfolio')
