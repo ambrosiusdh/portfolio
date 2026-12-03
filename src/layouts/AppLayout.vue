@@ -9,6 +9,7 @@ import {
 } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
+import ThemeSwitch from '../components/common/ThemeSwitch.vue'
 import ResumeDownload from '../components/portfolio/ResumeDownload.vue'
 import { professionalProfiles } from '../data/contact'
 import { languages, localePrefix, locales } from '../i18n/locales'
@@ -105,9 +106,7 @@ watch(
           <RouterLink class="nav-link" :to="{ name: 'contact' }">
             {{ t('contact.title') }}
           </RouterLink>
-          <RouterLink class="nav-link" :to="{ name: 'design-system' }">
-            {{ t('designSystem.title') }}
-          </RouterLink>
+          <ThemeSwitch />
         </div>
       </nav>
     </header>
@@ -133,6 +132,9 @@ watch(
           >
             {{ profile.label }}
           </a>
+          <RouterLink class="footer-link" :to="{ name: 'design-system' }">
+            {{ t('designSystem.title') }}
+          </RouterLink>
         </div>
         <a class="footer-link" href="#site-header">{{ t('site.backToTop') }}</a>
       </div>
@@ -164,7 +166,7 @@ header {
 .site-nav {
   display: grid;
   // Let translated navigation wrap within its own column.
-  grid-template-columns: minmax(0, 1fr) auto 18rem;
+  grid-template-columns: minmax(0, 1fr) auto 21rem;
   align-items: start;
   gap: 0 var(--space-4);
   padding-block: var(--space-2);
@@ -174,7 +176,7 @@ header {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0 var(--space-4);
+  gap: var(--space-1) var(--space-4);
 }
 
 .language-links {
@@ -185,7 +187,7 @@ header {
   border-radius: var(--radius-pill);
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 51rem) {
   .site-nav {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -273,6 +275,12 @@ footer {
 
 .footer-link:hover {
   color: var(--color-accent);
+}
+
+@media (width < 42rem) {
+  main:has(.portfolio-home) {
+    padding-block-start: var(--space-4);
+  }
 }
 
 .skip-link {

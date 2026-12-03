@@ -8,6 +8,6 @@ const { t } = useI18n()
 
 <template>
   <a :href="resumeUrl" :download="resumeFilename" hreflang="en">
-    {{ t('contact.resumeDownload') }}
+    <slot>{{ t('contact.resumeDownload') }}</slot>
   </a>
 </template>

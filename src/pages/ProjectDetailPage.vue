@@ -30,6 +30,11 @@ const sections = ['problem', 'contribution', 'decisions', 'outcome'] as const
             {{ t(`projects.repositories.${repository.label}`) }}
           </a>
         </li>
+        <li v-if="project.slug === 'bloom-app'">
+          <a class="action-link" href="#checkout-transaction">
+            {{ t('projects.items.bloom-app.checkout.jumpLink') }}
+          </a>
+        </li>
       </ul>
     </header>
 

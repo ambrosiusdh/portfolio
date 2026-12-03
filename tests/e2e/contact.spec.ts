@@ -9,7 +9,7 @@ test('opens the contact page and downloads the résumé as a PDF', async ({
   await page.goto('/')
   const homeResume = page
     .getByRole('main')
-    .getByRole('link', { name: 'Download résumé (English PDF)' })
+    .getByRole('link', { name: 'English résumé (PDF)' })
   const homeResumePath = await homeResume.getAttribute('href')
   await page
     .getByRole('navigation', { name: 'Primary' })

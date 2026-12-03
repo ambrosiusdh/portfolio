@@ -6,7 +6,10 @@ test('opens both case studies from the portfolio and shows their public source l
   page,
 }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'View Bloom App case study' }).click()
+  await page
+    .getByRole('region', { name: 'Backend Software Engineer' })
+    .getByRole('link', { name: 'Bloom App' })
+    .click()
   await expect(page).toHaveURL('/projects/bloom-app')
   await page.getByRole('link', { name: 'All projects' }).click()
   await expect(page).toHaveURL('/projects')
@@ -32,9 +35,17 @@ test('opens both case studies from the portfolio and shows their public source l
   await expect(
     main.getByRole('region', { name: 'Technical decisions' }),
   ).toContainText('one Spring transaction')
+  await main.getByRole('link', { name: 'View checkout flow' }).click()
+  await expect(page).toHaveURL('/projects/bloom-app#checkout-transaction')
   await expect(
     main.getByRole('heading', { name: 'Checkout transaction' }),
-  ).toBeVisible()
+  ).toBeFocused()
+  await page.getByRole('link', { name: '日本語' }).click()
+  await expect(page).toHaveURL('/ja/projects/bloom-app#checkout-transaction')
+  await expect(
+    main.getByRole('heading', { name: '販売処理のトランザクション' }),
+  ).toBeFocused()
+  await page.getByRole('link', { name: 'English' }).click()
   await expect(main.getByText('SALE-DEMO-001')).toBeVisible()
   await expect(
     main.getByRole('link', { name: 'Backend on GitHub' }),

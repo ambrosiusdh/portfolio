@@ -1,16 +1,31 @@
+@mixin dark-colors {
+  color-scheme: dark;
+
+  --color-canvas: #0d1729;
+  --color-surface: #15233b;
+  --color-text: #edf4ff;
+  --color-muted: #b0c1db;
+  --color-border: #7187a9;
+  --color-divider: #304461;
+  --color-accent: #90beff;
+  --color-accent-hover: #bad6ff;
+  --color-on-accent: #0d1729;
+  --color-tint: #1c3355;
+}
+
 :root {
   color-scheme: light;
 
-  --color-canvas: #f7f8f2;
+  --color-canvas: #f4f7fc;
   --color-surface: #fff;
-  --color-text: #172822;
-  --color-muted: #495d52;
-  --color-border: #77897d;
-  --color-divider: #d4dfd5;
-  --color-accent: #185638;
-  --color-accent-hover: #0c3926;
+  --color-text: #172942;
+  --color-muted: #465974;
+  --color-border: #7085a1;
+  --color-divider: #d3dfef;
+  --color-accent: #1c4fa3;
+  --color-accent-hover: #153b7b;
   --color-on-accent: #fff;
-  --color-tint: #edf4eb;
+  --color-tint: #e8f0ff;
 
   --font-sans: system-ui, 'Hiragino Sans', 'Yu Gothic UI', Meiryo, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -36,4 +51,14 @@
   --radius-pill: 999px;
   --size-control: 2.75rem;
   --width-content: 72rem;
+}
+
+:root[data-theme='dark'] {
+  @include dark-colors;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-colors;
+  }
 }

@@ -6,6 +6,8 @@ const copy = 'projects.items.bloom-app.checkout'
 const steps = ['validate', 'save', 'update', 'commit'] as const
 const sourceRoot =
   'https://github.com/ambrosiusdh/bloom-app/blob/main/bloom-app-service/src/main/java/com/bloom/app/service/impl/'
+const concurrentCheckoutTest =
+  'https://github.com/ambrosiusdh/bloom-app/blob/1407695993e92d72b10c8cf2db988d33590ab1cc/bloom-app-boot/src/test/java/com/bloom/app/CashSessionPostgreSqlIntegrationTest.java#L845-L879'
 </script>
 
 <template>
@@ -54,6 +56,13 @@ const sourceRoot =
       <a :href="`${sourceRoot}StockMovementServiceImpl.java#L32-L95`">{{
         t(`${copy}.auditSource`)
       }}</a>
+    </section>
+    <section aria-labelledby="concurrent-checkout">
+      <h3 id="concurrent-checkout" tabindex="-1">
+        {{ t(`${copy}.concurrentTitle`) }}
+      </h3>
+      <p>{{ t(`${copy}.concurrentDescription`) }}</p>
+      <a :href="concurrentCheckoutTest">{{ t(`${copy}.concurrentSource`) }}</a>
     </section>
   </div>
 </template>

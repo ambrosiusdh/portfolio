@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { Translation, useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import BaseCard from '../components/common/BaseCard.vue'
 import BaseTag from '../components/common/BaseTag.vue'
@@ -33,32 +33,22 @@ function formatMonth(month: string) {
 
 <template>
   <div class="portfolio-home">
-    <section class="introduction" aria-labelledby="profile-role">
-      <div class="intro-copy">
-        <p class="profile-name" lang="id">{{ profileName }}</p>
-        <h1 id="profile-role">{{ t('home.role') }}</h1>
-        <p class="profile-stack" lang="en">{{ backendStack }}</p>
-        <p class="profile-description">{{ t('home.description') }}</p>
-        <p class="profile-location">
-          {{ t('home.location') }} · {{ t('home.relocation') }}
-        </p>
-        <div class="home-links">
-          <RouterLink class="action-link action-link--primary" :to="bloomRoute">
-            {{ t('home.bloomLink') }}
-          </RouterLink>
-          <ResumeDownload class="action-link" />
-        </div>
+    <section aria-labelledby="profile-role">
+      <p class="profile-name" lang="id">{{ profileName }}</p>
+      <h1 id="profile-role">{{ t('home.role') }}</h1>
+      <p class="profile-stack" lang="en">{{ backendStack }}</p>
+      <p class="profile-description">{{ t('home.description') }}</p>
+      <p class="profile-location">
+        {{ t('home.location') }} · {{ t('home.relocation') }}
+      </p>
+      <div class="home-links">
+        <RouterLink class="action-link action-link--primary" :to="bloomRoute">
+          {{ t('projects.items.bloom-app.title') }}
+        </RouterLink>
+        <ResumeDownload class="action-link">
+          {{ t('home.resumeLink') }}
+        </ResumeDownload>
       </div>
-
-      <aside class="outcome-card" aria-labelledby="premium-outcome">
-        <h2 id="premium-outcome">{{ t('home.outcome.title') }}</h2>
-        <p class="outcome-value">
-          {{ t('home.outcome.value') }}
-          <span>{{ t('home.outcome.qualifier') }}</span>
-        </p>
-        <p>{{ t('home.outcome.description') }}</p>
-        <a href="#experience-banking">{{ t('home.outcome.link') }}</a>
-      </aside>
     </section>
 
     <section class="selected-work" aria-labelledby="selected-work">
@@ -89,7 +79,20 @@ function formatMonth(month: string) {
           <ol class="experience-list roles" role="list">
             <li v-for="position in group.roles" :key="position.id" class="role">
               <h4 :id="`experience-${position.id}`" tabindex="-1">
-                {{ t(`home.experience.roles.${position.id}.title`) }}
+                <Translation
+                  v-if="position.id === 'warehouse'"
+                  keypath="home.experience.roles.warehouse.title"
+                  scope="global"
+                >
+                  <template #squad>
+                    <span class="warehouse-squad">{{
+                      t('home.experience.roles.warehouse.squad')
+                    }}</span>
+                  </template>
+                </Translation>
+                <template v-else>{{
+                  t(`home.experience.roles.${position.id}.title`)
+                }}</template>
               </h4>
               <p class="experience-period">
                 <time :datetime="position.startMonth">{{
@@ -103,11 +106,24 @@ function formatMonth(month: string) {
               </p>
               <ul class="experience-highlights">
                 <li v-for="highlight in position.highlights" :key="highlight">
-                  {{
+                  <Translation
+                    v-if="highlight === 'reactivePerformance'"
+                    keypath="home.experience.roles.banking.highlights.reactivePerformance"
+                    scope="global"
+                  >
+                    <template #comparison>
+                      <strong>{{
+                        t(
+                          'home.experience.roles.banking.responseTimeComparison',
+                        )
+                      }}</strong>
+                    </template>
+                  </Translation>
+                  <template v-else>{{
                     t(
                       `home.experience.roles.${position.id}.highlights.${highlight}`,
                     )
-                  }}
+                  }}</template>
                 </li>
               </ul>
               <p class="role-stack" lang="en">
@@ -158,22 +174,12 @@ function formatMonth(month: string) {
   gap: clamp(2rem, 5vw, 4rem);
 }
 
-.introduction {
-  display: grid;
-  align-items: center;
-  gap: var(--space-6);
-}
-
 h1,
 h2,
 h3,
 h4,
 p {
   margin: 0;
-}
-
-.intro-copy {
-  min-inline-size: 0;
 }
 
 .profile-name,
@@ -203,7 +209,7 @@ h1:lang(ja) {
 }
 
 .profile-description {
-  max-inline-size: 52ch;
+  max-inline-size: 60ch;
   margin-block-start: var(--space-4);
   font-size: var(--text-lead);
 }
@@ -227,42 +233,6 @@ h1:lang(ja) {
   margin-block-start: var(--space-5);
 }
 
-.outcome-card {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
-  border: 1px solid var(--color-divider);
-  border-block-start: 3px solid var(--color-accent);
-  border-radius: var(--radius-card);
-  background: var(--color-tint);
-}
-
-.outcome-card h2 {
-  font-size: var(--text-small);
-  font-weight: 700;
-}
-
-.outcome-card .outcome-value {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-2);
-  margin-block: var(--space-2);
-  color: var(--color-accent);
-  font-size: clamp(3rem, 9vw, 5.25rem);
-  font-weight: 750;
-  line-height: 1;
-  letter-spacing: -0.055em;
-}
-
-.outcome-value span {
-  font-size: var(--text-small);
-  line-height: var(--line-body);
-  letter-spacing: normal;
-}
-
-.outcome-card a,
 .featured-project > a,
 .section-links a {
   display: inline-flex;
@@ -270,15 +240,14 @@ h1:lang(ja) {
   align-items: center;
 }
 
-.outcome-card a {
-  margin-block-start: var(--space-2);
-  font-weight: 650;
-}
-
 .selected-work,
 .home-section {
   padding-block-start: var(--space-5);
   border-block-start: 1px solid var(--color-divider);
+}
+
+.selected-work {
+  margin-block-start: calc(-1 * clamp(var(--space-3), 2vw, var(--space-5)));
 }
 
 .selected-work > h2,
@@ -387,6 +356,55 @@ h4 {
   margin-block-start: var(--space-3);
 }
 
+@media (width < 56rem) {
+  h1 {
+    margin-block-end: var(--space-2);
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .profile-description,
+  .profile-location,
+  .home-links {
+    margin-block-start: var(--space-2);
+  }
+
+  .profile-description {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .home-links {
+    gap: var(--space-2);
+  }
+
+  .home-links .action-link {
+    padding-inline: var(--space-2);
+    font-size: var(--text-small);
+  }
+
+  .selected-work {
+    padding-block-start: var(--space-3);
+  }
+
+  .selected-work > h2 {
+    margin-block-end: var(--space-3);
+  }
+
+  .proof-grid li {
+    padding: var(--space-3);
+  }
+
+  .proof-grid a {
+    min-block-size: 1.5rem;
+  }
+}
+
+@media (width < 42rem) {
+  .warehouse-squad:lang(ja) {
+    display: block;
+  }
+}
+
 @media (min-width: 42rem) {
   .proof-grid,
   .skill-grid {
@@ -404,13 +422,6 @@ h4 {
   .experience-period {
     grid-column: 1;
     grid-row: 1;
-  }
-}
-
-@media (min-width: 56rem) {
-  .introduction {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
-    gap: var(--space-7);
   }
 }
 </style>
