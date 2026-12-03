@@ -163,8 +163,9 @@ header {
 
 .site-nav {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(17rem, max-content);
-  align-items: center;
+  // Let translated navigation wrap within its own column.
+  grid-template-columns: minmax(0, 1fr) auto 18rem;
+  align-items: start;
   gap: 0 var(--space-4);
   padding-block: var(--space-2);
 }

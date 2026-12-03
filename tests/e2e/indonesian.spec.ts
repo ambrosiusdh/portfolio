@@ -73,6 +73,13 @@ test('keeps the language choices in stable header positions', async ({
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/')
+    if (width === 1440) {
+      // Exercise wider Japanese navigation text independently of the installed fonts.
+      await page.addStyleTag({
+        content:
+          'html[lang="ja"] .site-nav-links .nav-link { font-size: 1.25rem }',
+      })
+    }
     const header = page.getByRole('banner')
     const english = header.getByRole('link', { name: /English/ })
     const japanese = header.getByRole('link', { name: '日本語' })
